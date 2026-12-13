@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_equipment_form_inherit_maintenance"
+            model="ir.ui.view">
+
+            <field name="name">lab.equipment.form.inherit.maintenance</field>
+        <field name="model">lab.equipment</field>
+
+        <field name="inherit_id"
+               ref="lab_equipment.view_equipment_form"/>
+
+        <field name="arch" type="xml">
+
+            <xpath expr="//header/button[@name='action_maintenance']"
+                   position="attributes">
+
+                <attribute name="invisible">1</attribute>
+
+            </xpath>
+
+            <xpath expr="//header/button[@name='action_start_use']"
+                   position="attributes">
+
+                <attribute name="invisible">
+                    state in ['in_use', 'maintenance']
+                </attribute>
+
+            </xpath>
+
+            <xpath expr="//header/button[@name='action_available']"
+                   position="attributes">
+
+                <attribute name="invisible">
+                    state in ['available', 'maintenance']
+                </attribute>
+
+            </xpath>
+
+            <xpath expr="//header/field[@name='state']"
+                   position="attributes">
+
+                <attribute name="readonly">1</attribute>
+
+            </xpath>
+
+            <xpath expr="//sheet//field[@name='total_value']"
+                   position="after">
+
+                <field name="maintenance_request_count"
+                       readonly="1"
+                       groups="lab_maintenance.group_maintenance_employee"/>
+
+            </xpath>
+
+            <xpath expr="//sheet/notebook"
+                   position="inside">
+
+                <page string="Maintenance History"
+                      name="maintenance_history"
+                      groups="lab_maintenance.group_maintenance_employee">
+
+                    <field name="maintenance_request_ids"
+                           readonly="1">
+
+                        <list create="0"
+                              edit="0"
+                              delete="0"
+                              default_order="request_date desc, id desc">
+
+                            <field name="name"/>
+
+                            <field name="requester_id"/>
+
+                            <field name="request_date"/>
+
+                            <field name="approver_id"/>
+
+                            <field name="completion_date"
+                                   optional="hide"/>
+
+                            <field name="state"
+                                   widget="badge"
+                                   decoration-muted="state == 'draft'"
+                                   decoration-warning="state == 'submitted'"
+                                   decoration-info="state == 'approved'"
+                                   decoration-primary="state == 'in_progress'"
+                                   decoration-success="state == 'done'"
+                                   decoration-danger="state == 'rejected'"/>
+
+                        </list>
+
+                    </field>
+
+                </page>
+
+            </xpath>
+
+        </field>
+
+    </record>
+
+</odoo>
