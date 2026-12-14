@@ -1,0 +1,11 @@
+<odoo>
+  <record id="category_computers" model="lab.equipment.category">
+    <field name="name">Computers</field>
+  </record>
+  <record id="category_network" model="lab.equipment.category">
+    <field name="name">Network</field>
+  </record>
+  <record id="category_peripherals" model="lab.equipment.category">
+    <field name="name">Peripherals</field>
+  </record>
+</odoo>
