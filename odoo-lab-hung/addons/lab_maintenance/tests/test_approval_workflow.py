@@ -11,12 +11,12 @@ class TestApprovalWorkflow(TransactionCase):
         cls.user_staff = new_test_user(
             cls.env,
             login='lab7_staff',
-            groups='base.group_user,lab_equipment_approval.group_equipment_approval_user',
+            groups='base.group_user,lab_maintenance.group_equipment_approval_user',
         )
         cls.user_manager = new_test_user(
             cls.env,
             login='lab7_manager',
-            groups='base.group_user,lab_equipment_approval.group_equipment_approval_manager',
+            groups='base.group_user,lab_maintenance.group_equipment_approval_manager',
         )
 
     def test_valid_submit_and_approve_flow(self):
@@ -69,3 +69,36 @@ class TestApprovalWorkflow(TransactionCase):
         })
         with self.assertRaises(UserError):
             req.with_user(self.user_manager).action_approve()
+
+    def test_cannot_create_request_with_approved_state(self):
+        with self.assertRaises(AccessError):
+            self.Request.with_user(self.user_staff).create({
+                'name': 'REQ-005',
+                'equipment_name': 'Lab Server',
+                'quantity': 1,
+                'unit_price': 20000000,
+                'state': 'approved',
+            })
+
+    def test_cannot_change_state_directly(self):
+        req = self.Request.with_user(self.user_staff).create({
+            'name': 'REQ-006',
+            'equipment_name': 'Printer',
+            'quantity': 1,
+            'unit_price': 3000000,
+        })
+
+        with self.assertRaises(AccessError):
+            req.write({'state': 'approved'})
+
+    def test_cannot_edit_request_after_submission(self):
+        req = self.Request.with_user(self.user_staff).create({
+            'name': 'REQ-007',
+            'equipment_name': 'Projector',
+            'quantity': 1,
+            'unit_price': 10000000,
+        })
+        req.action_submit()
+
+        with self.assertRaises(UserError):
+            req.write({'note': 'Changed after submission'})

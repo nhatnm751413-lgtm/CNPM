@@ -24,6 +24,30 @@ class EquipmentRequest(models.Model):
     )
     note = fields.Text(string='Note')
 
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if vals.get('state', 'draft') != 'draft':
+                raise AccessError(
+                    'Equipment requests must be created in Draft state.'
+                )
+        return super().create(vals_list)
+
+    def write(self, vals):
+        if 'state' in vals:
+            raise AccessError(
+                'You cannot change the request status directly. '
+                'Use the approval workflow.'
+            )
+
+        for rec in self:
+            if rec.state != 'draft':
+                raise UserError(
+                    'You cannot edit a request after it has been submitted.'
+                )
+
+        return super().write(vals)
+
     @api.constrains('quantity', 'unit_price')
     def _check_positive_values(self):
         for rec in self:
@@ -33,25 +57,29 @@ class EquipmentRequest(models.Model):
                 raise UserError('Unit price cannot be negative.')
 
     def _check_manager_permission(self, action_label):
-        if not self.env.user.has_group('lab_equipment_approval.group_equipment_approval_manager'):
-            raise AccessError(f'Only Equipment Approval Manager can {action_label}.')
+        if not self.env.user.has_group(
+            'lab_maintenance.group_equipment_approval_manager'
+        ):
+            raise AccessError(
+                f'Only Equipment Approval Manager can {action_label}.'
+            )
 
     def action_submit(self):
         for rec in self:
             if rec.state != 'draft':
                 raise UserError('Only Draft requests can be submitted.')
-            rec.write({'state': 'submitted'})
+            super(EquipmentRequest, rec).write({'state': 'submitted'})
 
     def action_approve(self):
         self._check_manager_permission('approve requests')
         for rec in self:
             if rec.state != 'submitted':
                 raise UserError('Only Submitted requests can be approved.')
-            rec.write({'state': 'approved'})
+            super(EquipmentRequest, rec).write({'state': 'approved'})
 
     def action_reject(self):
         self._check_manager_permission('reject requests')
         for rec in self:
             if rec.state != 'submitted':
                 raise UserError('Only Submitted requests can be rejected.')
-            rec.write({'state': 'rejected'})
+            super(EquipmentRequest, rec).write({'state': 'rejected'})

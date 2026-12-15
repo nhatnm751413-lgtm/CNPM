@@ -23,10 +23,10 @@
                     <button name="action_submit" type="object" string="Submit"
                             invisible="state != 'draft'"/>
                     <button name="action_approve" type="object" string="Approve"
-                            groups="lab_equipment_approval.group_equipment_approval_manager"
+                            groups="lab_maintenance.group_equipment_approval_manager"
                             invisible="state != 'submitted'"/>
                     <button name="action_reject" type="object" string="Reject"
-                            groups="lab_equipment_approval.group_equipment_approval_manager"
+                            groups="lab_maintenance.group_equipment_approval_manager"
                             invisible="state != 'submitted'"/>
                     <field name="state" widget="statusbar"/>
                 </header>
@@ -52,7 +52,7 @@
     </record>
 
     <menuitem id="menu_equipment_request_root" name="Equipment Approvals"
-              groups="lab_equipment_approval.group_equipment_approval_user"/>
+              groups="lab_maintenance.group_equipment_approval_user"/>
     <menuitem id="menu_equipment_request" name="Requests"
               parent="menu_equipment_request_root"
               action="action_equipment_request"/>
