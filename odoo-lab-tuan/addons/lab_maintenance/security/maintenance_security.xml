@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="module_category_lab_maintenance"
+            model="ir.module.category">
+        <field name="name">Lab Maintenance</field>
+        <field name="description">Equipment maintenance approval workflow</field>
+        <field name="sequence">50</field>
+    </record>
+
+    <record id="privilege_lab_maintenance"
+            model="res.groups.privilege">
+        <field name="name">Lab Maintenance</field>
+        <field name="category_id"
+               ref="module_category_lab_maintenance"/>
+    </record>
+
+    <record id="group_maintenance_employee"
+            model="res.groups">
+        <field name="name">Maintenance Employee</field>
+        <field name="privilege_id"
+               ref="privilege_lab_maintenance"/>
+        <field name="sequence">10</field>
+        <field name="implied_ids"
+               eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="group_maintenance_manager"
+            model="res.groups">
+        <field name="name">Maintenance Manager</field>
+        <field name="privilege_id"
+               ref="privilege_lab_maintenance"/>
+        <field name="sequence">20</field>
+        <field name="implied_ids"
+               eval="[(4, ref('group_maintenance_employee'))]"/>
+    </record>
+
+    <record id="rule_maintenance_employee_own"
+            model="ir.rule">
+            <field name="name">Maintenance Employee: Own Requests</field>
+        <field name="model_id"
+               ref="model_lab_maintenance_request"/>
+               <field name="domain_force">[('requester_id', '=', user.id)]</field>
+        <field name="groups"
+               eval="[(4, ref('group_maintenance_employee'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <record id="rule_maintenance_manager_all"
+            model="ir.rule">
+            <field name="name">Maintenance Manager: All Requests</field>
+        <field name="model_id"
+               ref="model_lab_maintenance_request"/>
+               <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups"
+               eval="[(4, ref('group_maintenance_manager'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+</odoo>
