@@ -36,12 +36,12 @@ Ghi chú: hóa đơn được lập từ P00001 qua nút Upload Bill hoặc Vend
 
 | ID | Thao tác | Kết quả mong đợi | Kết quả thực tế | Trạng thái |
 |---|---|---|---|---|
-| EQ-T02 | Tạo thiết bị SL 3, giá 12.000.000 | Tổng 36.000.000 | Tổng 36.000.000 (cần chụp) | Cần xác nhận ảnh |
-| EQ-T04 | Số lượng = 0 | Bị từ chối | Chưa thực hiện | Chưa thực hiện |
-| EQ-T05 | Đơn giá = -1 | Bị từ chối | Chưa thực hiện | Chưa thực hiện |
-| EQ-T06 | Hai thiết bị cùng mã 4-001 | Lần hai bị chặn | Chưa thực hiện | Chưa thực hiện |
+| EQ-T02 | Tạo thiết bị SL 3, giá 12.000.000 | Tổng 36.000.000 | Tổng 36.000.000 (evidence/EQ-T02.png) | Đạt |
+| EQ-T04 | Số lượng = 0 | Bị từ chối | "Số lượng phải lớn hơn 0." (evidence/EQ-T04.png) | Đạt |
+| EQ-T05 | Đơn giá = -1 | Bị từ chối | "Đơn giá không được âm." (evidence/EQ-T05.png) | Đạt |
+| EQ-T06 | Hai thiết bị cùng mã 4-001 | Lần hai bị chặn | "Mã thiết bị đã tồn tại." (evidence/EQ-T06.png) | Đạt |
 | SO-T02 | Duplicate báo giá có mã dự án | Không sao chép mã | Mã trống ở bản sao | Đạt |
-| OPS-T01 | docker compose stop rồi start | Dữ liệu còn nguyên | Chưa thực hiện | Chưa thực hiện |
+| OPS-T01 | docker compose stop rồi start | Dữ liệu còn nguyên | Laptop van phong (4-001) còn nguyên: SL 3.00, tổng 36.000.000 (evidence/OPS-T01.png) | Đạt |
 
 ### 2.2. Kiểm thử tự động (tùy chọn)
 
