@@ -1,6 +1,6 @@
 .env
-config/odoo.conf
-odoo-lab-hung/config/odoo.conf
-backups/
+/config/odoo.conf
+/odoo-lab-hung/config/odoo.conf
+/backups/
 __pycache__/
 *.py[cod]
