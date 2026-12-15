@@ -1,5 +1,5 @@
 .env
-/config/odoo.conf
-/backups/
+config/odoo.conf
+backups/
 __pycache__/
 *.py[cod]
