@@ -1,0 +1,18 @@
+﻿
+> review_test_v3.log:278:TestApprovalWorkflow.test_cannot_bypass_state_using_c
+ontext ... 
+  review_test_v3.log:279:2026-12-15 14:03:20,533 1 INFO hung_review_test_v3 
+  review_test_v3.log:280:odoo.addons.lab_maintenance.tests.test_approval_workf
+low: Starting 
+  
+review_test_v3.log:281:TestApprovalWorkflow.test_cannot_change_state_directly 
+... 
+> review_test_v3.log:1581:2026-12-15 14:03:49,338 1 INFO hung_review_test_v3 
+odoo.tests.result: 0 
+  review_test_v3.log:1582:failed, 0 error(s) of 12 tests when loading 
+database 'hung_review_test_v3' 
+  review_test_v3.log:1583:2026-12-15 14:03:49,338 1 INFO hung_review_test_v3 
+odoo.service.server: 
+  review_test_v3.log:1584:Initiating shutdown 
+
+

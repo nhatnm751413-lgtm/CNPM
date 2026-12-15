@@ -102,3 +102,15 @@ class TestApprovalWorkflow(TransactionCase):
 
         with self.assertRaises(UserError):
             req.write({'note': 'Changed after submission'})
+
+    def test_cannot_bypass_state_using_context(self):
+        req = self.Request.with_user(
+            self.user_staff
+        ).with_context(default_state='approved').create({
+            'name': 'REQ-008',
+            'equipment_name': 'Laptop',
+            'quantity': 1,
+            'unit_price': 1000000,
+        })
+
+        self.assertEqual(req.state, 'draft')

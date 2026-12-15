@@ -31,6 +31,7 @@ class EquipmentRequest(models.Model):
                 raise AccessError(
                     'Equipment requests must be created in Draft state.'
                 )
+            vals['state'] = 'draft'
         return super().create(vals_list)
 
     def write(self, vals):
