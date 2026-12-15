@@ -1,0 +1,173 @@
+﻿docker :  Container nhat-review-db-1 Running 
+At line:1 char:1
++ docker compose -p nhat-review -f compose.yaml -f compose.review.yaml  ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container nhat-review-db-1 Running :St 
+   ring) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Container nhat-review-web-run-c66136ff1bb5 Creating 
+ Container nhat-review-web-run-c66136ff1bb5 Created 
+2026-12-15 10:31:18,789 1 WARNING ? odoo.tools.config: missing 
+--http-interface/http_interface, using 0.0.0.0 by default, will change to 127.0.0.1 
+in 20.0 
+2026-12-15 10:31:18,789 1 INFO ? odoo: Odoo version 19.0-20261203 
+2026-12-15 10:31:18,791 1 INFO ? odoo: Using configuration file at 
+/etc/odoo/odoo.conf 
+2026-12-15 10:31:18,791 1 INFO ? odoo: addons paths: 
+_NamespacePath(['/usr/lib/python3/dist-packages/odoo/addons', 
+'/var/lib/odoo/addons/19.0', '/mnt/extra-addons', 
+'/usr/lib/python3/dist-packages/addons']) 
+2026-12-15 10:31:18,792 1 INFO ? odoo: database: odoo@db:5432 
+2026-12-15 10:31:19,130 1 INFO ? odoo.service.server: HTTP service (werkzeug) 
+running on a7722e12b33c:8069 
+2026-12-15 10:31:19,158 1 INFO nhat_review_test_v3 odoo.tests.common: Importing test 
+framework 
+2026-12-15 10:31:19,189 1 INFO nhat_review_test_v3 odoo.modules.loading: loading 1 
+modules... 
+2026-12-15 10:31:19,193 1 INFO nhat_review_test_v3 odoo.modules.loading: 1 modules 
+loaded in 0.00s, 0 queries (+0 extra) 
+2026-12-15 10:31:19,217 1 INFO nhat_review_test_v3 odoo.modules.loading: updating 
+modules list 
+2026-12-15 10:31:19,220 1 INFO nhat_review_test_v3 
+odoo.addons.base.models.ir_module: ALLOW access to module.update_list on [] to user 
+__system__ #1 via n/a 
+2026-12-15 10:31:20,559 1 INFO nhat_review_test_v3 
+odoo.addons.base.models.ir_module: ALLOW access to module.button_upgrade on ['Lab 
+Equipment', 'Lab Sales Extension'] to user __system__ #1 via n/a 
+2026-12-15 10:31:20,559 1 INFO nhat_review_test_v3 
+odoo.addons.base.models.ir_module: ALLOW access to module.update_list on ['Lab 
+Equipment', 'Lab Sales Extension'] to user __system__ #1 via n/a 
+2026-12-15 10:31:21,479 1 INFO nhat_review_test_v3 
+odoo.addons.base.models.ir_module: ALLOW access to module.button_install on [] to 
+user __system__ #1 via n/a 
+2026-12-15 10:31:21,508 1 INFO nhat_review_test_v3 odoo.modules.loading: loading 58 
+modules... 
+2026-12-15 10:31:21,508 1 INFO nhat_review_test_v3 odoo.modules.loading: Loading 
+module lab_equipment (2/58) 
+2026-12-15 10:31:21,640 1 INFO nhat_review_test_v3 odoo.registry: module 
+lab_equipment: creating or updating database tables 
+2026-12-15 10:31:21,695 1 INFO nhat_review_test_v3 odoo.modules.loading: loading 
+lab_equipment/security/security.xml 
+2026-12-15 10:31:21,733 1 INFO nhat_review_test_v3 odoo.modules.loading: loading 
+lab_equipment/security/ir.model.access.csv 
+2026-12-15 10:31:21,753 1 INFO nhat_review_test_v3 odoo.modules.loading: loading 
+lab_equipment/data/category_data.xml 
+2026-12-15 10:31:21,764 1 INFO nhat_review_test_v3 odoo.modules.loading: loading 
+lab_equipment/views/equipment_views.xml 
+2026-12-15 10:31:21,800 1 INFO nhat_review_test_v3 odoo.modules.loading: loading 
+lab_equipment/views/equipment_request_views.xml 
+2026-12-15 10:31:21,877 1 INFO nhat_review_test_v3 odoo.modules.loading: Module 
+lab_equipment loaded in 0.37s, 172 queries (+172 other) 
+2026-12-15 10:31:22,651 1 INFO nhat_review_test_v3 odoo.modules.loading: Loading 
+module lab_sales_extension (57/58) 
+2026-12-15 10:31:22,813 1 INFO nhat_review_test_v3 odoo.registry: module 
+lab_sales_extension: creating or updating database tables 
+2026-12-15 10:31:22,862 1 INFO nhat_review_test_v3 odoo.modules.loading: loading 
+lab_sales_extension/views/sale_order_views.xml 
+2026-12-15 10:31:22,956 1 INFO nhat_review_test_v3 odoo.modules.loading: Module 
+lab_sales_extension loaded in 0.30s, 94 queries (+94 other) 
+2026-12-15 10:31:22,964 1 INFO nhat_review_test_v3 odoo.modules.loading: 58 modules 
+loaded in 1.46s, 266 queries (+266 extra) 
+2026-12-15 10:31:23,179 1 INFO nhat_review_test_v3 odoo.registry: verifying fields 
+for every extended model 
+2026-12-15 10:31:23,528 1 INFO nhat_review_test_v3 odoo.modules.loading: Modules 
+loaded. 
+2026-12-15 10:31:23,547 1 INFO nhat_review_test_v3 odoo.registry: Registry changed, 
+signaling through the database 
+2026-12-15 10:31:23,549 1 INFO nhat_review_test_v3 odoo.registry: Registry loaded in 
+4.418s 
+2026-12-15 10:31:23,550 1 INFO nhat_review_test_v3 odoo.service.server: Starting 
+post tests 
+2026-12-15 10:31:23,559 1 INFO nhat_review_test_v3 
+odoo.addons.lab_equipment.tests.test_equipment: Starting 
+TestLabEquipment.test_total_value ... 
+2026-12-15 10:31:23,572 1 INFO nhat_review_test_v3 
+odoo.addons.lab_equipment.tests.test_equipment: Starting 
+TestLabEquipment.test_zero_quantity_rejected ... 
+2026-12-15 10:31:23,630 1 INFO nhat_review_test_v3 
+odoo.addons.base.models.ir_attachment: filestore gc 0 checked, 0 removed 
+2026-12-15 10:31:23,853 1 INFO nhat_review_test_v3 
+odoo.addons.lab_equipment.tests.test_permissions: Starting 
+TestPermissions.test_internal_user_can_read_equipment ... 
+2026-12-15 10:31:23,857 1 INFO nhat_review_test_v3 
+odoo.addons.lab_equipment.tests.test_permissions: Starting 
+TestPermissions.test_internal_user_cannot_delete_equipment ... 
+2026-12-15 10:31:23,868 1 INFO nhat_review_test_v3 odoo.addons.base.models.ir_model: 
+Access Denied by ACLs for operation: unlink, uid: 10, model: lab.equipment 
+2026-12-15 10:31:23,875 1 INFO nhat_review_test_v3 
+odoo.addons.lab_equipment.tests.test_permissions: Starting 
+TestPermissions.test_internal_user_sees_only_own_request ... 
+2026-12-15 10:31:23,897 1 INFO nhat_review_test_v3 
+odoo.addons.lab_equipment.tests.test_permissions: Starting 
+TestPermissions.test_portal_user_cannot_create_equipment ... 
+2026-12-15 10:31:23,909 1 INFO nhat_review_test_v3 odoo.addons.base.models.ir_model: 
+Access Denied by ACLs for operation: create, uid: 12, model: lab.equipment 
+2026-12-15 10:31:23,916 1 INFO nhat_review_test_v3 
+odoo.addons.lab_equipment.tests.test_permissions: Starting 
+TestPermissions.test_portal_user_cannot_read_equipment ... 
+2026-12-15 10:31:23,929 1 INFO nhat_review_test_v3 odoo.addons.base.models.ir_model: 
+Access Denied by ACLs for operation: read, uid: 12, model: lab.equipment 
+2026-12-15 10:31:23,938 1 INFO nhat_review_test_v3 
+odoo.addons.base.models.ir_attachment: filestore gc 2 checked, 2 removed 
+2026-12-15 10:31:24,071 1 INFO nhat_review_test_v3 
+odoo.addons.lab_equipment.tests.test_request: Starting 
+TestLabEquipmentRequest.test_cannot_submit_twice ... 
+2026-12-15 10:31:24,099 1 INFO nhat_review_test_v3 
+odoo.addons.lab_equipment.tests.test_request: Starting 
+TestLabEquipmentRequest.test_direct_approver_write_blocked ... 
+2026-12-15 10:31:24,121 1 INFO nhat_review_test_v3 
+odoo.addons.lab_equipment.tests.test_request: Starting 
+TestLabEquipmentRequest.test_direct_state_write_blocked ... 
+2026-12-15 10:31:24,148 1 INFO nhat_review_test_v3 
+odoo.addons.lab_equipment.tests.test_request: Starting 
+TestLabEquipmentRequest.test_full_approval_flow ... 
+2026-12-15 10:31:24,168 1 INFO nhat_review_test_v3 
+odoo.addons.lab_equipment.tests.test_request: Starting 
+TestLabEquipmentRequest.test_reject_requires_reason ... 
+2026-12-15 10:31:24,196 1 INFO nhat_review_test_v3 
+odoo.addons.lab_equipment.tests.test_request: Starting 
+TestLabEquipmentRequest.test_requester_cannot_approve ... 
+2026-12-15 10:31:24,212 1 INFO nhat_review_test_v3 
+odoo.addons.lab_equipment.tests.test_request: Starting 
+TestLabEquipmentRequest.test_reset_draft_after_reject ... 
+2026-12-15 10:31:24,235 1 INFO nhat_review_test_v3 
+odoo.addons.lab_equipment.tests.test_request: Starting 
+TestLabEquipmentRequest.test_submitted_request_cannot_be_edited ... 
+2026-12-15 10:31:24,254 1 INFO nhat_review_test_v3 
+odoo.addons.lab_equipment.tests.test_request: Starting 
+TestLabEquipmentRequest.test_total_amount ... 
+2026-12-15 10:31:24,272 1 INFO nhat_review_test_v3 
+odoo.addons.base.models.ir_attachment: filestore gc 2 checked, 2 removed 
+2026-12-15 10:31:24,273 1 INFO nhat_review_test_v3 
+odoo.addons.lab_equipment.tests.test_ucs: Starting TestUAT.test_EQ_T04_zero_quantity 
+... 
+2026-12-15 10:31:24,281 1 INFO nhat_review_test_v3 
+odoo.addons.lab_equipment.tests.test_ucs: Starting 
+TestUAT.test_EQ_T05_negative_price ... 
+2026-12-15 10:31:24,287 1 INFO nhat_review_test_v3 
+odoo.addons.lab_equipment.tests.test_ucs: Starting 
+TestUAT.test_EQ_T06_duplicate_code ... 
+2026-12-15 10:31:24,294 1 ERROR nhat_review_test_v3 odoo.sql_db: bad query: b'INSERT 
+INTO "lab_equipment" ("active", "category_id", "code", "create_date", "create_uid", 
+"currency_id", "name", "quantity", "state", "unit_price", "write_date", "write_uid") 
+VALUES (true, 18, \'UAT-002\', \'2026-12-15T10:31:24.274148\'::timestamp, 1, 23, 
+\'UAT\', 1.0, \'available\', \'100\', \'2026-12-15T10:31:24.274148\'::timestamp, 1) 
+RETURNING "id"'
+ERROR: duplicate key value violates unique constraint "lab_equipment_code_unique"
+DETAIL:  Key (code)=(UAT-002) already exists.
+ 
+2026-12-15 10:31:24,297 1 INFO nhat_review_test_v3 
+odoo.addons.base.models.ir_attachment: filestore gc 0 checked, 0 removed 
+2026-12-15 10:31:24,298 1 INFO nhat_review_test_v3 odoo.service.server: 19 
+post-tests in 0.75s, 976 queries 
+2026-12-15 10:31:24,298 1 INFO nhat_review_test_v3 odoo.tests.stats: lab_equipment: 
+27 tests 0.74s 976 queries 
+2026-12-15 10:31:24,299 1 INFO nhat_review_test_v3 odoo.tests.result: 0 failed, 0 
+error(s) of 19 tests when loading database 'nhat_review_test_v3' 
+2026-12-15 10:31:24,299 1 INFO nhat_review_test_v3 odoo.service.server: Initiating 
+shutdown 
+2026-12-15 10:31:24,299 1 INFO nhat_review_test_v3 odoo.service.server: Hit CTRL-C 
+again or send a second signal to force the shutdown. 
+2026-12-15 10:31:24,639 1 INFO nhat_review_test_v3 odoo.sql_db: 
+ConnectionPool(read/write;used=0/count=0/max=64): Closed 1 connections  
