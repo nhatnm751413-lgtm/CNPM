@@ -7,16 +7,16 @@ Số test:
 
 | ID | Thao tác | Kết quả mong đợi | Kết quả thực tế | Đạt/Không đạt |
 |---|---|---|---|---|
-| EQ-T02 | Tạo thiết bị SL 3, giá 12.000.000 | Tổng 36.000.000 | Automated test (ORM) | Không chạy |
-| EQ-T04 | Số lượng = 0 | Bị từ chối | Automated test: ValidationError | Không chạy |
-| EQ-T05 | Đơn giá = -1 | Bị từ chối | Chưa viết automated test | Chưa thực hiện |
-| EQ-T06 | Hai thiết bị cùng mã | Lần hai bị chặn | Chưa viết automated test | Chưa thực hiện |
-| SO-T02 | Duplicate báo giá có mã dự án | Không sao chép mã | Mã trống ở bản sao | Đạt |
-| OPS-T01 | docker compose stop rồi start | Dữ liệu còn nguyên | Đếm trước: , sau:  | Chưa đạt |
-| EQ-T09 | Người dùng nội bộ không được xóa (ORM) | AccessError | Đạt theo auto_test_log.txt | Đạt |
-| EQ-T10 | Portal không đọc được thiết bị (ORM) | AccessError | Đạt theo auto_test_log.txt | Đạt |
-
-Tổng kiểm thử tự động: Chưa đạt
+| EQ-T02 | Tạo thiết bị SL 3, giá 12.000.000 | Tổng 36.000.000 | Tổng 36.000.000 (evidence/EQ-T02.png) | Đạt |
+| EQ-T04 | Số lượng = 0 | Bị từ chối | "Số lượng phải lớn hơn 0." (evidence/EQ-T04.png) | Đạt |
+| EQ-T05 | Đơn giá = -1 | Bị từ chối | "Đơn giá không được âm." (evidence/EQ-T05.png) | Đạt |
+| EQ-T06 | Hai thiết bị cùng mã 4-001 | Lần hai bị chặn | "Mã thiết bị đã tồn tại." (evidence/EQ-T06.png) | Đạt |
+| SO-T02 | Duplicate báo giá có mã dự án | Không sao chép mã | Không sao chép mã | Đạt |
+| OPS-T01 | docker compose stop rồi start | Dữ liệu còn nguyên | Laptop van phong (4-001) còn nguyên: SL 3.00, tổng 36.000.000 (evidence/OPS-T01.png) | Đạt |
+| EQ-T09 | Người dùng nội bộ bấm Delete (ORM) | AccessError | AccessError. Test tự động pass (auto_test_log.txt) | Đạt (tự động) |
+| EQ-T10 | Portal đọc thiết bị (giao diện) | Không hiện dữ liệu / ACL từ chối | Chuyển về /my, không hiện dữ liệu thiết bị (evidence/EQ-T10.png) | Đạt |
+| EQ-T10 | Portal đọc thiết bị (ORM) | AccessError | AccessError. Test tự động pass (auto_test_log.txt) | Đạt (tự động) |
+Tổng kiểm thử tự động: Đạt
 
 ## Backup/Restore
 
