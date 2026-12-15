@@ -75,11 +75,10 @@ Lưu ý: kiểm thử bằng tài khoản nội bộ thường, không dùng tà
 
 | Bước | Thao tác | Kết quả thực tế | Trạng thái |
 |---|---|---|---|
-| 1 | Backup lab_erp, định dạng zip (includes filestore) | Chưa thực hiện | Chưa thực hiện |
-| 2 | Lưu file zip ngoài thư mục dự án | Chưa thực hiện | Chưa thực hiện |
-| 3 | Restore sang lab_erp_restore | Chưa thực hiện | Chưa thực hiện |
-| 4 | Kiểm tra: thiết bị 4-001, báo giá PRJ-2026-001, tồn P001 | Chưa thực hiện | Chưa thực hiện |
-
+| 1 | Backup lab_erp, định dạng zip (includes filestore) | Đã backup, file lab_erp_<thời gian>.zip (evidence/BACKUP_01.png) | Đạt |
+| 2 | Lưu file zip ngoài thư mục dự án | Lưu tại C:\Users\pc\Documents\backup_kiemthu (không đưa lên GitHub) | Đạt |
+| 3 | Restore sang lab_erp_restore | Restore thành công, database lab_erp_restore đăng nhập được | Đạt |
+| 4 | Kiểm tra: thiết bị 4-001, báo giá PRJ-2026-001, tồn P001 | Thiết bị 4-001 có (RESTORE_01.png). Báo giá PRJ-2026-001 không tìm thấy (RESTORE_02.png). Tồn P001 không tìm thấy (RESTORE_03.png) | Không đạt (1/3 điểm) |
 File zip không được đưa lên GitHub.
 
 ## 5. Các việc còn lại để hoàn tất
