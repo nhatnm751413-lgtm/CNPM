@@ -1,4 +1,4 @@
-﻿# Odoo 19 Community ERP Lab (`odoo-lab-son`)
+﻿# Odoo 19 Community ERP Lab 
 
 ## 1. Mục tiêu dự án
 Triển khai hệ thống Odoo 19.0 Community kết hợp PostgreSQL 15 trên Docker Compose, vận hành quy trình ERP liên thông (P2P, O2C, MRP) và phát triển 2 custom addon (`lab_equipment`, `lab_sale_extension`).
