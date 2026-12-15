@@ -165,11 +165,12 @@ Because Odoo stores relational metadata in PostgreSQL and binary attachments/ass
    * Enable the **Neutralize** option when testing to prevent accidental outbound emails or external integrations, then verify that all ERP records, file attachments, and custom module versions match the source database.
 
 ### 8.2. Database-Only SQL Dump (CLI Inspection)
-For quick schema or data inspection without the filestore, generate a custom-format PostgreSQL dump inside the container and copy it to the host:
-```bash
-docker compose exec -T db pg_dump -U odoo -d odoo_lab -Fc -f /tmp/odoo_lab.dump
-docker compose cp db:/tmp/odoo_lab.dump backups/odoo_lab.dump
-docker compose exec db rm /tmp/odoo_lab.dump
+1. ** For quick schema or data inspection without the filestore, generate a custom-format PostgreSQL dump inside the container and copy it to the host:**
+   
+   ```bash
+   docker compose exec -T db pg_dump -U odoo -d odoo_lab -Fc -f /tmp/odoo_lab.dump
+   docker compose cp db:/tmp/odoo_lab.dump backups/odoo_lab.dump
+   docker compose exec db rm /tmp/odoo_lab.dump
 
 ---
 
