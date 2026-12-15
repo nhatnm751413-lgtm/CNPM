@@ -75,3 +75,19 @@ class TestLabEquipmentRequest(TransactionCase):
         req.with_user(self.manager).action_reject()
         req.with_user(self.requester).action_reset_draft()
         self.assertEqual(req.state, 'draft')
+
+    def test_direct_state_write_blocked(self):
+        req = self._new_request()
+        with self.assertRaises(AccessError):
+            req.with_user(self.requester).write({
+                'state': 'approved',
+            })
+        self.assertEqual(req.state, 'draft')
+
+    def test_direct_approver_write_blocked(self):
+        req = self._new_request()
+        with self.assertRaises(AccessError):
+            req.with_user(self.requester).write({
+                'approver_id': self.requester.id,
+            })
+        self.assertFalse(req.approver_id)

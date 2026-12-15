@@ -4,7 +4,7 @@
     'category': 'Sales',
     'summary': 'Thêm mã dự án nội bộ vào báo giá',
     'author': 'Lab ERP',
-    'depends': ['sale'],
+    'depends': ['sale_management'],
     'data': [
         'views/sale_order_views.xml',
     ],

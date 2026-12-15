@@ -1,1 +1,2 @@
-from . import sale_order
+from . import equipment
+from . import equipment_request

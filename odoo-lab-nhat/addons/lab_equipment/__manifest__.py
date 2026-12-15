@@ -1,13 +1,18 @@
 {
-    'name': 'Lab Sales Extension',
+    'name': 'Lab Equipment',
     'version': '19.0.1.0.0',
-    'category': 'Sales',
-    'summary': 'Thêm mã dự án nội bộ vào báo giá',
+    'category': 'Operations',
+    'summary': 'Quản lý thiết bị và quy trình phê duyệt yêu cầu mua',
     'author': 'Lab ERP',
-    'depends': ['sale'],
+    'depends': ['base'],
     'data': [
-        'views/sale_order_views.xml',
+        'security/security.xml',
+        'security/ir.model.access.csv',
+        'data/category_data.xml',
+        'views/equipment_views.xml',
+        'views/equipment_request_views.xml',
     ],
     'installable': True,
+    'application': True,
     'license': 'LGPL-3',
 }
