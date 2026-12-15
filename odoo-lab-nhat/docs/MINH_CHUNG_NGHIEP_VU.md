@@ -45,8 +45,10 @@ Ghi chú: hóa đơn được lập từ P00001 qua nút Upload Bill hoặc Vend
 
 ### 2.2. Kiểm thử tự động (tùy chọn)
 
-Lệnh chạy: docker compose run --rm web odoo -d lab_test -i lab_equipment --test-enable --test-tags /lab_equipment --stop-after-init
-Kết quả log: Chưa thực hiện.
+Lệnh chạy: `docker compose run --rm web odoo -d lab_test -u lab_equipment --test-enable --test-tags /lab_equipment --stop-after-init`
+
+Kết quả: 0 failed, 0 error(s) of 19 tests (25 tests lab_equipment).
+Log đầy đủ: `evidence/auto_test_log.txt`
 
 ## 3. Phân quyền
 
