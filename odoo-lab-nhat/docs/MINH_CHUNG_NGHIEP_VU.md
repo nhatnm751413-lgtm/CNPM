@@ -65,9 +65,10 @@ Nguồn: addons/lab_equipment/security/ir.model.access.csv.
 
 | ID | Thao tác | Kết quả mong đợi | Kết quả thực tế | Trạng thái |
 |---|---|---|---|---|
-| EQ-T09 | Người dùng nội bộ thường bấm Delete | Không được phép | Chưa thực hiện | Chưa thực hiện |
-| EQ-T10 | Portal truy cập model qua ORM | ACL từ chối | Chưa thực hiện | Chưa thực hiện |
-
+| EQ-T09 | Người dùng nội bộ bấm Delete (ORM) | Không được phép | AccessError: `Access Denied by ACLs for operation: unlink`. Test `test_internal_user_cannot_delete_equipment` pass (evidence/auto_test_log.txt) | Đạt (tự động) |
+| EQ-T09 | Người dùng nội bộ bấm Delete (giao diện) | Không được phép | Không thực hiện được: module không cung cấp nhóm quyền nội bộ để gán cho user trong giao diện | Không thực hiện được |
+| EQ-T10 | Portal truy cập model qua ORM | ACL từ chối | AccessError: `Access Denied by ACLs for operation: read`. Test `test_portal_user_cannot_read_equipment` pass (evidence/auto_test_log.txt) | Đạt (tự động) |
+| EQ-T10 | Portal truy cập model (giao diện) | ACL từ chối | Portal `portal2.test@example.com` bị chuyển về `/my`, không thấy dữ liệu thiết bị (evidence/EQ-T10.png) | Đạt |
 Lưu ý: kiểm thử bằng tài khoản nội bộ thường, không dùng tài khoản Administrator (superuser bỏ qua ACL).
 
 ## 4. Backup và Restore
