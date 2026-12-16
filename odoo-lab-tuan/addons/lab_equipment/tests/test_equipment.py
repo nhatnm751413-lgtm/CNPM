@@ -3,18 +3,19 @@ from odoo.tests.common import TransactionCase, new_test_user
 
 
 class TestEquipment(TransactionCase):
-
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
         cls.Equipment = cls.env['lab.equipment']
         cls.category = cls.env.ref('lab_equipment.category_computer')
         cls.internal_user = new_test_user(
-            cls.env, login='equipment_test_internal',
+            cls.env,
+            login='equipment_test_internal',
             groups='base.group_user',
         )
         cls.portal_user = new_test_user(
-            cls.env, login='equipment_test_portal',
+            cls.env,
+            login='equipment_test_portal',
             groups='base.group_portal',
         )
 
