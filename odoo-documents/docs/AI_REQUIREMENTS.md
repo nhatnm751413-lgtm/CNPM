@@ -78,7 +78,7 @@ Chức năng trong phạm vi hiện tại (**DOC-AI-01**) phải tuân thủ đ�
 
 ## 5. Đề xuất Luồng tích hợp Documents với phân hệ AI
 
-### 5.1. Luồng gọi dịch vụ AI từ Documents (`DOC-MF-06`)
+### 5.1. Luồng gọi dịch vụ AI (`DOC-MF-06`)
 
 1. **Khởi tạo & Chốt Snapshot (Documents):** Người dùng bấm yêu cầu phân loại và gợi ý thư mục trên một phiên bản tài liệu. Server Documents kiểm tra quyền ACL, xác nhận bản parse sẵn sàng, tạo bản ghi đề xuất (`erp.document.ai.proposal`) ở trạng thái `requested`, lưu `input_snapshot`, `cutoff` và `idempotency_key`.
 2. **Đẩy hàng đợi nền (Documents):** Trong cùng transaction ORM, Documents đẩy job vào hàng đợi (`queue_job`) và chuyển trạng thái sang `queued`, trả mã theo dõi cho UI.
