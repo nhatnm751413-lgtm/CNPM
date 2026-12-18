@@ -3,7 +3,7 @@
 **Jira Task:** KAN-25
 **Responsible:** Hưng
 **Status:** Draft – Pending Team Review
-**Source:** `docs/REQUIREMENTS.md`
+**Source:** Lecturer-provided `REQUIREMENTS.md` (not stored in this repository).
 
 ## 1. Introduction
 
@@ -36,7 +36,7 @@ The source specification lists seven candidate functions for the Odoo Documents 
 | DOC-FR-06 | Classify documents and suggest folder locations using an AI model |
 | DOC-FR-07 | Extract structured metadata using an AI model |
 
-For planning purposes, DOC-FR-01 to DOC-FR-05 are proposed as the initial MVP candidates because they cover the core document-management workflows. DOC-FR-06 and DOC-FR-07 are proposed as later-phase candidates because they introduce the two AI functions and may require additional model development, evaluation, and integration.
+For planning purposes, DOC-FR-01, DOC-FR-02, DOC-FR-04, and DOC-FR-06 are proposed for the initial MVP. This scope covers folder organization, document upload, permission-based access, and one AI capability: document classification and folder suggestion. DOC-FR-03 is proposed as Should Have, DOC-FR-05 as Could Have, and DOC-FR-07 as a later-phase candidate because it requires agreed metadata schemas and separate model evaluation.
 
 This is a preliminary proposal, not an approved project scope. The whole team must review and agree on the MVP boundary, later-phase items, and delivery priorities. Detailed policies that have not been approved must remain pending rather than being assumed.
 ## 2. Actors Analysis
@@ -310,11 +310,11 @@ The seven functions from the source specification are treated as candidate featu
 |---|---|---|---|
 | PFR-01 | MVP candidate | Must Have (proposed) | Folder organization provides the structure on which the other document-management workflows depend. |
 | PFR-02 | MVP candidate | Must Have (proposed) | Uploading documents is a basic capability for creating and managing document records. |
-| PFR-03 | MVP candidate | Must Have (proposed) | Version management supports document history and content integrity. |
+| PFR-03 | Second-iteration candidate | Should Have (proposed) | Version management is valuable but can follow the basic upload and access workflows. |
 | PFR-04 | MVP candidate | Must Have (proposed) | Permission-based access is a fundamental security requirement for document sharing and retrieval. |
-| PFR-05 | MVP candidate | Must Have (proposed) | Basic lifecycle handling is needed to manage archival and access revocation safely. |
-| PFR-06 | Later-phase candidate | Priority to be agreed | AI classification and folder suggestions add automation and require model development, evaluation, and integration. |
-| PFR-07 | Later-phase candidate | Priority to be agreed | AI metadata extraction adds automation and requires agreed schemas, validation, and model evaluation. |
+| PFR-05 | Later-phase candidate | Could Have (proposed) | Advanced archival and deletion policies require additional lifecycle decisions. |
+| PFR-06 | MVP candidate | Must Have (proposed) | AI classification and folder suggestion provide the selected AI capability for the initial scope. |
+| PFR-07 | Later-phase candidate | Won't Have in current iteration (proposed) | AI metadata extraction requires agreed schemas and a separate model evaluation process. |
 
 The proposed MVP and later-phase grouping must be reviewed by the whole team. If the team or lecturer's source material establishes a different mandatory scope, this table should be updated to reflect that confirmed decision.
 ### 5.2. Priority Interpretation
@@ -358,7 +358,7 @@ The following behaviors should not be treated as permitted system behavior:
 - A revoked document must not remain available to downstream retrieval or RAG processes.
 - Retention periods and detailed business policies must not be invented without approval.
 
-These restrictions are based on the source requirements and are not proposals to remove the seven mandatory functions.
+These restrictions are based on the source requirements and do not remove any candidate function from future consideration.
 
 ## 7. Traceability Matrix
 
@@ -384,4 +384,4 @@ The project team must review and agree on the MVP boundary, later-phase scope, a
 
 This document remains a draft until the team reviews and approves the proposed requirements, priorities, and delivery phases.
 
-**Reference:** `docs/REQUIREMENTS.md`
+**Reference:** Lecturer-provided `REQUIREMENTS.md` (not stored in this repository).
