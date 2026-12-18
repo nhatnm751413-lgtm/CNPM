@@ -107,7 +107,7 @@ Chức năng trong phạm vi hiện tại (**DOC-AI-01**) phải tuân thủ đ�
 
 ---
 
-## 7. Nội dung cần trao đổi và thống nhất với nhóm phụ trách AI (Cổng G0)
+## 7. Nội dung cần trao đổi và thống nhất với phụ trách AI (Cổng G0)
 
 1. **Hợp đồng API nội bộ (API Contract):** Thống nhất định dạng request/response JSON cho `DOC-AI-01`, mã lỗi chuẩn (`timeout`, `invalid_taxonomy`, `abstained`, `model_unavailable`), trường `idempotency_key`, và cơ chế truyền `text`/`layout` giữa parser của Documents và đầu vào của AI.
 2. **Taxonomy & Cây thư mục chuẩn:** Chốt danh sách nhãn loại tài liệu (gồm `unknown`) và cách biểu diễn/ánh xạ cây thư mục khi tên thư mục thay đổi.
@@ -120,7 +120,7 @@ Chức năng trong phạm vi hiện tại (**DOC-AI-01**) phải tuân thủ đ�
 
 ## 8. Các phụ thuộc và hạn chế kỹ thuật
 
-- **Khác biệt phiên bản Odoo 19.0 Community:** Ứng dụng `documents` không nằm trong kho public Community đã kiểm tra; nhóm phải chốt ở `G0` phương án sử dụng bản Enterprise (nếu có quyền hợp lệ) hoặc tự xây dựng `erp.document.folder` và `erp.document.version` kế thừa trên `base`, `mail` và `ir.attachment`.
+- **Khác biệt phiên bản Odoo 19.0 Community:** Ứng dụng `documents` không nằm trong kho public Community đã kiểm tra; phải chốt ở `G0` phương án sử dụng bản Enterprise (nếu có quyền hợp lệ) hoặc tự xây dựng `erp.document.folder` và `erp.document.version` kế thừa trên `base`, `mail` và `ir.attachment`.
 - **Phụ thuộc vào chất lượng Parser / OCR:** Độ chính xác của `DOC-AI-01` phụ thuộc chặt chẽ vào bước trích xuất văn bản và bố cục ở `DOC-MF-02`. Tài liệu scan mờ, xoay lệch hoặc mất cấu trúc sẽ làm tăng tỷ lệ `abstained` hoặc phân loại sai.
 - **Phụ thuộc hàng đợi bất đồng bộ:** Yêu cầu không gọi mô hình đồng bộ trong request Odoo đòi hỏi cấu hình ổn định OCA `queue_job` (nhánh 19.0) với worker, channel, timeout và cơ chế rollback transaction chính xác.
 - **Hạn chế phần cứng khi vận hành nội bộ:** Ràng buộc không dùng API bên thứ ba (`LOCAL-01..03`) khiến tốc độ suy luận và khả năng fine-tune bị giới hạn bởi tài nguyên RAM/VRAM/CPU của máy chủ nội bộ.
