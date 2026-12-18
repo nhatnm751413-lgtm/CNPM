@@ -24,9 +24,9 @@ This document is a proposal for team discussion. It does not independently final
 
 ### 1.2. Scope
 
-The source specification defines five core business flows and two AI functions:
+The source specification lists seven candidate functions for the Odoo Documents project. These functions are retained in this analysis as candidates for the team's scope discussion; their inclusion in the source specification does not, by itself, establish that all seven must be delivered in the MVP.
 
-| Requirement ID | Function |
+| Requirement ID | Candidate Function |
 |---|---|
 | DOC-FR-01 | Organize folder structures and move documents |
 | DOC-FR-02 | Upload files and process Markdown previews |
@@ -36,8 +36,9 @@ The source specification defines five core business flows and two AI functions:
 | DOC-FR-06 | Classify documents and suggest folder locations using an AI model |
 | DOC-FR-07 | Extract structured metadata using an AI model |
 
-All seven functions are included in the source specification's required scope. Detailed policies that have not been approved must remain pending rather than being assumed.
+For planning purposes, DOC-FR-01 to DOC-FR-05 are proposed as the initial MVP candidates because they cover the core document-management workflows. DOC-FR-06 and DOC-FR-07 are proposed as later-phase candidates because they introduce the two AI functions and may require additional model development, evaluation, and integration.
 
+This is a preliminary proposal, not an approved project scope. The whole team must review and agree on the MVP boundary, later-phase items, and delivery priorities. Detailed policies that have not been approved must remain pending rather than being assumed.
 ## 2. Actors Analysis
 
 The system defines three primary business actors.
@@ -303,30 +304,31 @@ The MoSCoW method is used to classify requirements into four priority levels:
 
 ### 5.1. Proposed Prioritization
 
-The source specification explicitly identifies all five core business flows and both AI functions as mandatory. Therefore, the seven main functional requirements are provisionally classified as Must Have.
+The seven functions from the source specification are treated as candidate features. The following split is a proposal to support the team's scope discussion; it is not a final commitment that all seven functions will be implemented in the current iteration.
 
-| Requirement ID | Priority | Reason |
-|---|---|---|
-| PFR-01 | Must Have | Folder organization is a foundational requirement for document management. |
-| PFR-02 | Must Have | Uploading and processing documents are essential for creating usable document records and previews. |
-| PFR-03 | Must Have | Version management is necessary to preserve document history and content integrity. |
-| PFR-04 | Must Have | Permission-based access is essential to protect document confidentiality and prevent unauthorized access. |
-| PFR-05 | Must Have | Lifecycle management is required to handle archival, revocation, and deletion consistently. |
-| PFR-06 | Must Have | The source specification explicitly requires the first student-built AI function. |
-| PFR-07 | Must Have | The source specification explicitly requires the second student-built AI function. |
+| Requirement ID | Proposed Delivery Phase | Proposed Priority | Reason |
+|---|---|---|---|
+| PFR-01 | MVP candidate | Must Have (proposed) | Folder organization provides the structure on which the other document-management workflows depend. |
+| PFR-02 | MVP candidate | Must Have (proposed) | Uploading documents is a basic capability for creating and managing document records. |
+| PFR-03 | MVP candidate | Must Have (proposed) | Version management supports document history and content integrity. |
+| PFR-04 | MVP candidate | Must Have (proposed) | Permission-based access is a fundamental security requirement for document sharing and retrieval. |
+| PFR-05 | MVP candidate | Must Have (proposed) | Basic lifecycle handling is needed to manage archival and access revocation safely. |
+| PFR-06 | Later-phase candidate | Priority to be agreed | AI classification and folder suggestions add automation and require model development, evaluation, and integration. |
+| PFR-07 | Later-phase candidate | Priority to be agreed | AI metadata extraction adds automation and requires agreed schemas, validation, and model evaluation. |
 
+The proposed MVP and later-phase grouping must be reviewed by the whole team. If the team or lecturer's source material establishes a different mandatory scope, this table should be updated to reflect that confirmed decision.
 ### 5.2. Priority Interpretation
 
-The Must Have classification reflects the mandatory scope stated in the source specification. It does not mean that every detailed policy or implementation decision has already been approved.
+The priorities above are provisional recommendations for discussion, not an approved implementation commitment.
 
 The team should distinguish between:
 
-1. **Mandatory business capabilities:** The seven functions listed above.
-2. **Mandatory technical constraints:** Such as permission validation, version integrity, traceability, and safe document processing.
-3. **Pending policy decisions:** Details that require confirmation before implementation.
+1. **Candidate features:** The seven functions listed in Section 1.2 and traced to the source requirement IDs.
+2. **Proposed MVP:** DOC-FR-01 to DOC-FR-05 are suggested as the initial document-management baseline, subject to team agreement.
+3. **Later-phase candidates:** DOC-FR-06 and DOC-FR-07 are suggested for a subsequent phase unless the team agrees that either AI function is essential to the MVP.
+4. **Pending policy decisions:** Detailed behavior, technical constraints, and implementation choices that require confirmation before development.
 
-Should Have, Could Have, and Won't Have should not be used to remove mandatory source functions without an explicit scope change approved by the team.
-
+The MoSCoW labels in Section 5.1 are proposed classifications only. The team must confirm which requirements are Must Have, Should Have, Could Have, or Won't Have for the current iteration. A feature should not be described as mandatory solely because it appears in the candidate list; any mandatory scope stated explicitly in the lecturer's materials should be verified against those materials and discussed by the team.
 ## 6. Out of Scope and Pending Team Decisions
 
 This section distinguishes between requirements that must be preserved and details that are not yet sufficiently defined.
@@ -374,12 +376,12 @@ The following matrix connects the proposed functional requirements to their orig
 
 ## 8. Conclusion
 
-This analysis identifies three primary actors and seven functional requirements covering the core document management workflows and the two required AI functions.
+This analysis identifies three primary actors and seven candidate functional requirements covering the document-management workflows and the two AI functions described in the source specification.
 
-All seven functions are provisionally classified as Must Have because they are explicitly included in the source specification's mandatory scope.
+For initial planning, DOC-FR-01 to DOC-FR-05 are proposed as MVP candidates, while DOC-FR-06 and DOC-FR-07 are proposed as later-phase candidates. This separation is intended to help the team define a feasible first release; it is not a final scope decision and does not remove either AI function from the candidate list.
 
-The analysis also identifies several unresolved policy decisions, particularly around folder permissions, document retention, metadata schemas, parser behavior, actor-to-permission mapping, and optional workflow details. These decisions should be discussed and confirmed by the project team before implementation.
+The project team must review and agree on the MVP boundary, later-phase scope, and MoSCoW priorities. Any claim that a function is mandatory must be supported by the lecturer's source material or an explicit team decision. The analysis also identifies unresolved policy decisions, particularly around folder permissions, document retention, metadata schemas, parser behavior, actor-to-permission mapping, and optional workflow details. These decisions should be confirmed before implementation.
 
-This document remains a draft until the team reviews the proposed requirements, priorities, and pending decisions.
+This document remains a draft until the team reviews and approves the proposed requirements, priorities, and delivery phases.
 
 **Reference:** `docs/REQUIREMENTS.md`
