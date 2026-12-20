@@ -1,0 +1,4 @@
+MODULE knowledge | uninstallable | OEEL-1 | 19.0.1.0
+MODULE mail | installed | LGPL-3 | 19.0.1.19
+MODULE base | installed | LGPL-3 | 19.0.1.3
+DOCUMENTS_IN_DB 0
