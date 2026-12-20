@@ -94,7 +94,7 @@
 
 - **Toàn vẹn & chống trùng (Idempotency):** Gửi lại cùng mã yêu cầu (upload, duyệt đề xuất AI, xóa, đồng bộ liên phân hệ) không được tạo thêm hiệu ứng nghiệp vụ trùng lặp.
 - **Tác vụ nền (Async jobs):** Parse file, xuất hàng loạt và chạy model AI phải chạy nền khi vượt thời gian phản hồi thông thường; hiển thị rõ trạng thái (`chờ / đang chạy / hoàn tất / thất bại`) và mã tác vụ để theo dõi/retry.
-- **Hiệu năng mục tiêu (tham khảo):** ≥ 90% API thông thường hoàn tất trong 5 giây với 100 người dùng đồng thời trên cấu hình Odoo/PostgreSQL và bộ dữ liệu được chốt *(cần đo kiểm thực tế khi nghiệm thu)*.
+- **Hiệu năng mục tiêu `[Chốt ở G0]`:** Ngưỡng thời gian phản hồi, số người dùng đồng thời, cấu hình hạ tầng, bộ dữ liệu và kịch bản đo kiểm phải được nhóm thống nhất trước khi sử dụng làm tiêu chí nghiệm thu.
 - **Truy vết (Audit trail):** Lưu người thao tác, thời điểm, trạng thái trước/sau và lý do thay đổi đối với các hành động nhạy cảm (đổi quyền, di chuyển nhạy cảm, lưu trữ/xóa, duyệt AI).
 - **Dễ sử dụng:** Hiển thị rõ đơn vị, múi giờ, điều kiện lọc, trạng thái xử lý và thông báo lỗi kèm hướng dẫn hành động tiếp theo.
 
