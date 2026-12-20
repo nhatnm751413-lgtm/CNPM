@@ -2,7 +2,7 @@
 
 **Jira Task:** KAN-25
 **Responsible:** Hưng
-**Status:** Draft – Pending Team Review
+**Status:** Approved MVP Scope – Week 2
 **Source:** Lecturer-provided `REQUIREMENTS.md` (not stored in this repository).
 
 ## 1. Introduction
@@ -26,28 +26,29 @@ This document is a proposal for team discussion. It does not independently final
 
 The source specification lists seven candidate functions for the Odoo Documents project. These functions are retained in this analysis as candidates for the team's scope discussion; their inclusion in the source specification does not, by itself, establish that all seven must be delivered in the MVP.
 
-| Requirement ID | Candidate Function |
-|---|---|
-| DOC-FR-01 | Organize folder structures and move documents |
-| DOC-FR-02 | Upload files and process Markdown previews |
-| DOC-FR-03 | Update, compare, and select document versions |
-| DOC-FR-04 | Share, search, and access documents according to permissions |
-| DOC-FR-05 | Archive, revoke, and process document deletion |
-| DOC-FR-06 | Classify documents and suggest folder locations using an AI model |
-| DOC-FR-07 | Extract structured metadata using an AI model |
+| Requirement ID | Candidate Function                                                |
+| -------------- | ----------------------------------------------------------------- |
+| DOC-FR-01      | Organize folder structures and move documents                     |
+| DOC-FR-02      | Upload files and process Markdown previews                        |
+| DOC-FR-03      | Update, compare, and select document versions                     |
+| DOC-FR-04      | Share, search, and access documents according to permissions      |
+| DOC-FR-05      | Archive, revoke, and process document deletion                    |
+| DOC-FR-06      | Classify documents and suggest folder locations using an AI model |
+| DOC-FR-07      | Extract structured metadata using an AI model                     |
 
-For planning purposes, DOC-FR-01, DOC-FR-02, DOC-FR-04, and DOC-FR-06 are proposed for the initial MVP. This scope covers folder organization, document upload, permission-based access, and one AI capability: document classification and folder suggestion. DOC-FR-03 is proposed as Should Have, DOC-FR-05 as Could Have, and DOC-FR-07 as a later-phase candidate because it requires agreed metadata schemas and separate model evaluation.
+For planning purposes, DOC-FR-01, DOC-FR-02, DOC-FR-04, and DOC-FR-06 are proposed for the initial MVP. This scope covers folder organization, document upload, permission-based access, and one AI capability: document classification and folder suggestion. DOC-FR-03 is proposed as Should Have, DOC-FR-05 as Could Have, and DOC-FR-07 as a Later phase because it requires agreed metadata schemas and separate model evaluation.
 
-This is a preliminary proposal, not an approved project scope. The whole team must review and agree on the MVP boundary, later-phase items, and delivery priorities. Detailed policies that have not been approved must remain pending rather than being assumed.
+The team leader has approved the Week 2 MVP scope as PFR-01, PFR-02, PFR-04, and PFR-06. PFR-03 is assigned to the second iteration, while PFR-05 and PFR-07 are deferred to a later phase. Detailed policies that have not yet been approved remain pending and must not be treated as implementation commitments.
+
 ## 2. Actors Analysis
 
 The system defines three primary business actors.
 
-| Actor ID | Actor | Responsibilities | Business Needs |
-|---|---|---|---|
-| ACT-01 | Folder Owner / Folder Manager | Organizes folder structures, manages documents, and controls access permissions within the authorized scope. | Create folders, move documents, organize folder structures, and manage access permissions. |
-| ACT-02 | Contributor | Uploads and updates documents according to assigned permissions. | Upload files, update existing documents, and create new document versions. |
-| ACT-03 | Reader | Searches, views, and downloads documents they are authorized to access. | Find and access relevant documents while respecting access restrictions. |
+| Actor ID | Actor                         | Responsibilities                                                                                             | Business Needs                                                                             |
+| -------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| ACT-01   | Folder Owner / Folder Manager | Organizes folder structures, manages documents, and controls access permissions within the authorized scope. | Create folders, move documents, organize folder structures, and manage access permissions. |
+| ACT-02   | Contributor                   | Uploads and updates documents according to assigned permissions.                                             | Upload files, update existing documents, and create new document versions.                 |
+| ACT-03   | Reader                        | Searches, views, and downloads documents they are authorized to access.                                      | Find and access relevant documents while respecting access restrictions.                   |
 
 ### 2.1. Actor Access Boundaries
 
@@ -283,15 +284,15 @@ Metadata extraction can reduce manual data entry and improve document searchabil
 
 The following requirements consolidate the business needs identified in the flow analysis.
 
-| Proposed ID | Proposed Functional Requirement | Source Traceability |
-|---|---|---|
-| PFR-01 | The system shall allow authorized users to create and organize hierarchical folders and move documents while preventing invalid folder cycles and unauthorized operations. | DOC-FR-01, DOC-MF-01, DOC-RQ-CORE-01 |
-| PFR-02 | The system shall allow authorized users to upload files and generate traceable Markdown previews without replacing the original files or treating upload success as parsing success. | DOC-FR-02, DOC-MF-02, DOC-RQ-CORE-02 |
-| PFR-03 | The system shall maintain document versions, support version comparison where possible, and identify the current version without losing historical content. | DOC-FR-03, DOC-MF-03, DOC-RQ-CORE-03 |
-| PFR-04 | The system shall enforce permission checks for document sharing, searching, previewing, downloading, and exporting across applicable access channels. | DOC-FR-04, DOC-MF-04, DOC-RQ-CORE-04 |
-| PFR-05 | The system shall support document archival, permission revocation, and deletion handling according to approved lifecycle policies. | DOC-FR-05, DOC-MF-05, DOC-RQ-CORE-05 |
-| PFR-06 | The system shall provide AI-based document classification and folder suggestions, subject to permission validation and human confirmation. | DOC-FR-06, DOC-MF-06, DOC-AC-06 |
-| PFR-07 | The system shall provide AI-based metadata extraction according to approved schemas, with source traceability, validation, and human confirmation. | DOC-FR-07, DOC-MF-07, DOC-AC-07 |
+| Proposed ID | Proposed Functional Requirement                                                                                                                                                      | Source Traceability                  |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------ |
+| PFR-01      | The system shall allow authorized users to create and organize hierarchical folders and move documents while preventing invalid folder cycles and unauthorized operations.           | DOC-FR-01, DOC-MF-01, DOC-RQ-CORE-01 |
+| PFR-02      | The system shall allow authorized users to upload files and generate traceable Markdown previews without replacing the original files or treating upload success as parsing success. | DOC-FR-02, DOC-MF-02, DOC-RQ-CORE-02 |
+| PFR-03      | The system shall maintain document versions, support version comparison where possible, and identify the current version without losing historical content.                          | DOC-FR-03, DOC-MF-03, DOC-RQ-CORE-03 |
+| PFR-04      | The system shall enforce permission checks for document sharing, searching, previewing, downloading, and exporting across applicable access channels.                                | DOC-FR-04, DOC-MF-04, DOC-RQ-CORE-04 |
+| PFR-05      | The system shall support document archival, permission revocation, and deletion handling according to approved lifecycle policies.                                                   | DOC-FR-05, DOC-MF-05, DOC-RQ-CORE-05 |
+| PFR-06      | The system shall provide AI-based document classification and folder suggestions, subject to permission validation and human confirmation.                                           | DOC-FR-06, DOC-MF-06, DOC-AC-06      |
+| PFR-07      | The system shall provide AI-based metadata extraction according to approved schemas, with source traceability, validation, and human confirmation.                                   | DOC-FR-07, DOC-MF-07, DOC-AC-07      |
 
 ## 5. MoSCoW Prioritization
 
@@ -302,49 +303,49 @@ The MoSCoW method is used to classify requirements into four priority levels:
 - **Could Have:** Desirable improvements that may be considered if resources allow.
 - **Won't Have (for this iteration):** Items explicitly proposed to be excluded from the current iteration.
 
-### 5.1. Proposed Prioritization
+### 5.1. Approved Prioritization
 
-The seven functions from the source specification are treated as candidate features. The following split is a proposal to support the team's scope discussion; it is not a final commitment that all seven functions will be implemented in the current iteration.
+The following prioritization has been approved for the Week 2 implementation scope.
 
-| Requirement ID | Proposed Delivery Phase | Proposed Priority | Reason |
-|---|---|---|---|
-| PFR-01 | MVP candidate | Must Have (proposed) | Folder organization provides the structure on which the other document-management workflows depend. |
-| PFR-02 | MVP candidate | Must Have (proposed) | Uploading documents is a basic capability for creating and managing document records. |
-| PFR-03 | Second-iteration candidate | Should Have (proposed) | Version management is valuable but can follow the basic upload and access workflows. |
-| PFR-04 | MVP candidate | Must Have (proposed) | Permission-based access is a fundamental security requirement for document sharing and retrieval. |
-| PFR-05 | Later-phase candidate | Could Have (proposed) | Advanced archival and deletion policies require additional lifecycle decisions. |
-| PFR-06 | MVP candidate | Must Have (proposed) | AI classification and folder suggestion provide the selected AI capability for the initial scope. |
-| PFR-07 | Later-phase candidate | Won't Have in current iteration (proposed) | AI metadata extraction requires agreed schemas and a separate model evaluation process. |
+| Requirement ID | Delivery Phase Priority | Reason                          |
+| -------------- | ----------------------- | ------------------------------- | --------------------------------------------------------------------------------------------------- |
+| PFR-01         | Week 2 MVP              | Must Have                       | Folder organization provides the structure on which the other document-management workflows depend. |
+| PFR-02         | Week 2 MVP              | Must Have                       | Uploading documents is a basic capability for creating and managing document records.               |
+| PFR-03         | Second iteration        | Should Have                     | Version management is valuable but can follow the basic upload and access workflows.                |
+| PFR-04         | Week 2 MVP              | Must Have                       | Permission-based access is a fundamental security requirement for document sharing and retrieval.   |
+| PFR-05         | Later phase             | Could Have                      | Advanced archival and deletion policies require additional lifecycle decisions.                     |
+| PFR-06         | Week 2 MVP              | Must Have                       | AI classification and folder suggestion provide the selected AI capability for the initial scope.   |
+| PFR-07         | Later phase             | Won't Have in current iteration | AI metadata extraction requires agreed schemas and a separate model evaluation process.             |
 
-The proposed MVP and later-phase grouping must be reviewed by the whole team. If the team or lecturer's source material establishes a different mandatory scope, this table should be updated to reflect that confirmed decision.
+This prioritization defines the current delivery boundary. Any expansion of the MVP must be reviewed and approved before implementation.
+
 ### 5.2. Priority Interpretation
 
-The priorities above are provisional recommendations for discussion, not an approved implementation commitment.
+The approved delivery scope is interpreted as follows:
 
-The team should distinguish between:
+1. **Week 2 MVP:** PFR-01, PFR-02, PFR-04, and PFR-06.
+2. **Second iteration:** PFR-03.
+3. **Later phase:** PFR-05 and PFR-07.
+4. **Pending policy decisions:** Detailed behavior, technical constraints, performance thresholds, retention periods, and other unapproved policies must be confirmed before implementation.
 
-1. **Candidate features:** The seven functions listed in Section 1.2 and traced to the source requirement IDs.
-2. **Proposed MVP:** DOC-FR-01 to DOC-FR-05 are suggested as the initial document-management baseline, subject to team agreement.
-3. **Later-phase candidates:** DOC-FR-06 and DOC-FR-07 are suggested for a subsequent phase unless the team agrees that either AI function is essential to the MVP.
-4. **Pending policy decisions:** Detailed behavior, technical constraints, and implementation choices that require confirmation before development.
+PFR-06 is the selected AI capability for the current MVP. PFR-07 is not included in the current implementation scope.
 
-The MoSCoW labels in Section 5.1 are proposed classifications only. The team must confirm which requirements are Must Have, Should Have, Could Have, or Won't Have for the current iteration. A feature should not be described as mandatory solely because it appears in the candidate list; any mandatory scope stated explicitly in the lecturer's materials should be verified against those materials and discussed by the team.
 ## 6. Out of Scope and Pending Team Decisions
 
 This section distinguishes between requirements that must be preserved and details that are not yet sufficiently defined.
 
 ### 6.1. Pending Decisions
 
-| ID | Pending Decision | Reason for Confirmation |
-|---|---|---|
-| PD-01 | Folder taxonomy and default permission inheritance | The detailed folder classification and permission policy have not been finalized. |
-| PD-02 | Detailed folder movement permissions | The authorized roles and confirmation conditions for sensitive moves need agreement. |
-| PD-03 | Document retention and permanent deletion policy | The source does not define a specific retention period. |
-| PD-04 | Metadata schemas for each document type | The fields and validation rules must be agreed upon before implementation. |
-| PD-05 | Parser warnings and handling of OCR-related limitations | The expected warning behavior and supported cases require clarification. |
-| PD-06 | Detailed AI acceptance thresholds and evaluation decisions | Model evaluation thresholds and related gates must be confirmed according to the AI requirements process. |
-| PD-07 | Role mapping for document ownership and lifecycle operations | The exact mapping of document ownership, sharing, version management, and lifecycle permissions to the three primary actors requires team agreement. |
-| PD-08 | Optional workflow details, including notifications, operation reasons, and metadata draft states | The source specification does not fully establish these details as mandatory behavior. |
+| ID    | Pending Decision                                                                                 | Reason for Confirmation                                                                                                                              |
+| ----- | ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| PD-01 | Folder taxonomy and default permission inheritance                                               | The detailed folder classification and permission policy have not been finalized.                                                                    |
+| PD-02 | Detailed folder movement permissions                                                             | The authorized roles and confirmation conditions for sensitive moves need agreement.                                                                 |
+| PD-03 | Document retention and permanent deletion policy                                                 | The source does not define a specific retention period.                                                                                              |
+| PD-04 | Metadata schemas for each document type                                                          | The fields and validation rules must be agreed upon before implementation.                                                                           |
+| PD-05 | Parser warnings and handling of OCR-related limitations                                          | The expected warning behavior and supported cases require clarification.                                                                             |
+| PD-06 | Detailed AI acceptance thresholds and evaluation decisions                                       | Model evaluation thresholds and related gates must be confirmed according to the AI requirements process.                                            |
+| PD-07 | Role mapping for document ownership and lifecycle operations                                     | The exact mapping of document ownership, sharing, version management, and lifecycle permissions to the three primary actors requires team agreement. |
+| PD-08 | Optional workflow details, including notifications, operation reasons, and metadata draft states | The source specification does not fully establish these details as mandatory behavior.                                                               |
 
 ### 6.2. Proposed Exclusions or Restrictions
 
@@ -364,24 +365,22 @@ These restrictions are based on the source requirements and do not remove any ca
 
 The following matrix connects the proposed functional requirements to their original source requirements.
 
-| Proposed Requirement | Original Functional Requirement | Main Flow | Core Requirement | Acceptance Criteria |
-|---|---|---|---|---|
-| PFR-01 | DOC-FR-01 | DOC-MF-01 | DOC-RQ-CORE-01 | DOC-AC-01 |
-| PFR-02 | DOC-FR-02 | DOC-MF-02 | DOC-RQ-CORE-02 | DOC-AC-02 |
-| PFR-03 | DOC-FR-03 | DOC-MF-03 | DOC-RQ-CORE-03 | DOC-AC-03 |
-| PFR-04 | DOC-FR-04 | DOC-MF-04 | DOC-RQ-CORE-04 | DOC-AC-04 |
-| PFR-05 | DOC-FR-05 | DOC-MF-05 | DOC-RQ-CORE-05 | DOC-AC-05 |
-| PFR-06 | DOC-FR-06 | DOC-MF-06 | DOC-AI-01-RQ-01 to RQ-10 | DOC-AC-06 |
-| PFR-07 | DOC-FR-07 | DOC-MF-07 | DOC-AI-02-RQ-01 to RQ-10 | DOC-AC-07 |
+| Proposed Requirement | Original Functional Requirement | Main Flow | Core Requirement         | Acceptance Criteria |
+| -------------------- | ------------------------------- | --------- | ------------------------ | ------------------- |
+| PFR-01               | DOC-FR-01                       | DOC-MF-01 | DOC-RQ-CORE-01           | DOC-AC-01           |
+| PFR-02               | DOC-FR-02                       | DOC-MF-02 | DOC-RQ-CORE-02           | DOC-AC-02           |
+| PFR-03               | DOC-FR-03                       | DOC-MF-03 | DOC-RQ-CORE-03           | DOC-AC-03           |
+| PFR-04               | DOC-FR-04                       | DOC-MF-04 | DOC-RQ-CORE-04           | DOC-AC-04           |
+| PFR-05               | DOC-FR-05                       | DOC-MF-05 | DOC-RQ-CORE-05           | DOC-AC-05           |
+| PFR-06               | DOC-FR-06                       | DOC-MF-06 | DOC-AI-01-RQ-01 to RQ-10 | DOC-AC-06           |
+| PFR-07               | DOC-FR-07                       | DOC-MF-07 | DOC-AI-02-RQ-01 to RQ-10 | DOC-AC-07           |
 
 ## 8. Conclusion
 
-This analysis identifies three primary actors and seven candidate functional requirements covering the document-management workflows and the two AI functions described in the source specification.
+This analysis identifies three primary actors and seven candidate functional requirements for the Odoo Documents project.
 
-For initial planning, DOC-FR-01 to DOC-FR-05 are proposed as MVP candidates, while DOC-FR-06 and DOC-FR-07 are proposed as later-phase candidates. This separation is intended to help the team define a feasible first release; it is not a final scope decision and does not remove either AI function from the candidate list.
+The approved Week 2 MVP consists of PFR-01, PFR-02, PFR-04, and PFR-06. PFR-03 is scheduled for the second iteration, while PFR-05 and PFR-07 are deferred to a later phase. PFR-06 is the selected AI capability and must provide document classification and folder suggestions with permission validation and human confirmation.
 
-The project team must review and agree on the MVP boundary, later-phase scope, and MoSCoW priorities. Any claim that a function is mandatory must be supported by the lecturer's source material or an explicit team decision. The analysis also identifies unresolved policy decisions, particularly around folder permissions, document retention, metadata schemas, parser behavior, actor-to-permission mapping, and optional workflow details. These decisions should be confirmed before implementation.
-
-This document remains a draft until the team reviews and approves the proposed requirements, priorities, and delivery phases.
+Unresolved policies, including retention periods, detailed permission inheritance, performance thresholds, and metadata schemas, remain pending and must not be treated as confirmed implementation requirements.
 
 **Reference:** Lecturer-provided `REQUIREMENTS.md` (not stored in this repository).
