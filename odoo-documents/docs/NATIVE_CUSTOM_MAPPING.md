@@ -23,7 +23,7 @@ Môi trường: Odoo 19.0-20261203, database lab_erp, container odoo-lab-web-1 (
 |---|---|---|---|
 | Lưu file gắn với bản ghi nghiệp vụ (res_model, res_id) | Native (ir.attachment) | Field đã xác minh | Chưa kiểm thử hành vi |
 | Lưu nội dung file, checksum, mimetype | Native (ir.attachment) | Field đã xác minh | Chưa kiểm thử hành vi |
-| Link chia sẻ công khai (access_token, public) | Native, nhưng KHÔNG dùng làm ACL nội bộ | Field đã xác minh | Theo REQUIREMENTS, không dùng thay phân quyền |
+| Link chia sẻ công khai (access_token, public) | Native, nhưng KHÔNG dùng làm ACL nội bộ | Field đã xác minh | Không dùng thay thế phân quyền |
 | Thư mục, cây thư mục, tag, workspace | Chưa xác định | Không có module documents | Đề xuất custom hoặc cần cài documents (chưa xác minh) |
 | Quản lý phiên bản (version), so sánh, chọn bản hiện tại | Custom (đề xuất) | Không có field version trong ir.attachment | Cần thiết kế model mới |
 | Phân quyền theo thư mục/tài liệu | Custom (đề xuất) | Chưa có model thư mục | Cần group, ACL, record rule riêng |
@@ -31,6 +31,17 @@ Môi trường: Odoo 19.0-20261203, database lab_erp, container odoo-lab-web-1 (
 | Markdown dẫn xuất từ file gốc | Custom | Không có field trong ir.attachment | Cần job xử lý và model lưu |
 | Phân loại và đề xuất vị trí bằng AI (DOC-AI-01 / PFR-06) | Custom, thuộc MVP hiện tại | Chưa triển khai | Model tự huấn luyện, không dùng API ngoài |
 | Trích metadata theo schema bằng AI (DOC-AI-02 / PFR-07) | Custom, giai đoạn sau | Chỉ tham khảo | Không tính vào nghiệm thu MVP |
+## Phạm vi triển khai thống nhất
+
+| PFR | Hướng thực hiện | Giai đoạn |
+|---|---|---|
+| PFR-01 | Custom model cây thư mục | Week 2 MVP |
+| PFR-02 | Dùng ir.attachment, bổ sung giao diện custom | Week 2 MVP |
+| PFR-03 | Custom quản lý phiên bản | Vòng sau |
+| PFR-04 | Custom group, ACL và record rule | Week 2 MVP |
+| PFR-05 | Chưa triển khai | Giai đoạn sau |
+| PFR-06 | Custom AI phân loại và gợi ý thư mục | Week 2 MVP |
+| PFR-07 | Chưa triển khai | Giai đoạn sau |
 
 ## 4. Phần AI
 
@@ -43,4 +54,4 @@ Yêu cầu chung khi triển khai: model tự huấn luyện, không gọi API b
 - Knowledge là Enterprise (OEEL-1). Cần quyết định có dùng hay không.
 - Chưa kiểm thử hành vi của ir.attachment (quyền đọc/ghi, tải file, xóa).
 - Chưa chốt storage, retention và phiên bản.
-- Các link tương đối trong REQUIREMENTS.md có thể không còn đúng sau khi chuyển vào docs/.
+- Các link tương đối trong tài liệu nguồn cần được kiểm tra lại trước khi nộp bản chính thức.
