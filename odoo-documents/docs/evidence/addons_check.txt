@@ -1,0 +1,3 @@
+base
+mail
+EXIT=0

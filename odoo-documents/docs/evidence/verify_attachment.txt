@@ -1,0 +1,13 @@
+MODEL ir.attachment | Attachment
+FIELD name True
+FIELD res_model True
+FIELD res_id True
+FIELD res_field True
+FIELD store_fname True
+FIELD public True
+FIELD access_token True
+FIELD checksum True
+FIELD mimetype True
+FIELD index_content True
+FIELD url True
+FIELD type True
