@@ -19,15 +19,15 @@ Trong tuần đầu tiên, các thành viên được giao nhiệm vụ thực h
 
 ## II. Phương pháp đánh giá
 
-| Tiêu chí                    | Trọng số |
-| --------------------------- | -------: |
-| Mức độ hoàn thành công việc |      70% |
-| Mức độ đáp ứng deadline     |      30% |
-| **Tổng cộng**               | **100%** |
+| Tiêu chí | Trọng số |
+|---|---:|
+| Mức độ hoàn thành công việc | 70% |
+| Mức độ đáp ứng deadline | 30% |
+| **Tổng cộng** | **100%** |
 
 Điểm tổng hợp = Điểm công việc × 70% + Điểm deadline × 30%.
 
-Mức độ hoàn thành được xem xét dựa trên chất lượng sản phẩm, khả năng làm việc độc lập, đóng góp thực tế, khả năng khắc phục lỗi và trách nhiệm cá nhân. Kết quả sản phẩm sau khi được trưởng nhóm hỗ trợ không đồng nghĩa hoàn toàn với mức độ đóng góp độc lập. Nội dung đánh giá các thành viên đều được đọc qua và cho ý kiến nếu muốn
+Em đánh giá mức độ hoàn thành dựa trên chất lượng sản phẩm, khả năng làm việc độc lập, đóng góp thực tế, khả năng khắc phục lỗi và trách nhiệm cá nhân. Kết quả sản phẩm sau khi được em hỗ trợ không đồng nghĩa hoàn toàn với mức độ đóng góp độc lập. Xếp loại trong báo cáo là nhận xét định tính nội bộ của em, có xét đến tính chủ động và mức độ hỗ trợ cần thiết, không phải thang xếp loại chính thức của giảng viên.
 
 ## III. Đánh giá từng thành viên
 
@@ -52,28 +52,28 @@ Mức độ hoàn thành được xem xét dựa trên chất lượng sản ph�
 
 #### 1.3. Hạn chế
 
-- Dành nhiều thời gian trực tiếp sửa lỗi cho thành viên; khối lượng công việc tập trung vào trưởng nhóm.
+- Em dành nhiều thời gian trực tiếp sửa lỗi cho thành viên nên khối lượng công việc còn tập trung nhiều vào em.
 - Cần phân quyền trách nhiệm, yêu cầu thành viên tự sửa lỗi và thiết lập mốc kiểm tra trung gian.
 
 #### 1.4. Kết quả đánh giá
 
-| Tiêu chí                    |         Kết quả |
-| --------------------------- | --------------: |
-| Mức độ hoàn thành công việc |            100% |
-| Mức độ đáp ứng deadline     | 100% (tạm tính) |
-| Điểm tổng hợp               |        **100%** |
-| Xếp loại đề xuất            |         **Tốt** |
+| Tiêu chí | Kết quả |
+|---|---:|
+| Mức độ hoàn thành công việc | 100% |
+| Mức độ đáp ứng deadline | 100% |
+| Điểm tổng hợp | **100%** |
+| Xếp loại | **Tốt** |
 
-**Nhận xét chung:** Hoàn thành tốt nhiệm vụ cá nhân và trách nhiệm trưởng nhóm. Cần cải thiện phương pháp phân công, giám sát để tránh thực hiện thay công việc của thành viên.
+**Nhận xét chung:** Em hoàn thành tốt nhiệm vụ cá nhân và trách nhiệm trưởng nhóm. Em cần cải thiện phương pháp phân công và giám sát để tránh thực hiện thay công việc của thành viên.
 
-### 2. Nguyễn Minh Nhật
+### 2. Thành viên Nhật
 
 #### 2.1. Công việc đã thực hiện
 
 - Triển khai Odoo ERP bằng Docker, thực hiện quy trình nghiệp vụ.
 - Phát triển Custom Module, workflow và phân quyền.
 - Xây dựng tài liệu kiểm thử, minh chứng nghiệp vụ; nộp mã nguồn và Pull Request.
-- Phối hợp với trưởng nhóm trong quá trình review và hiệu chỉnh.
+- Phối hợp với em trong quá trình review và hiệu chỉnh.
 - Sản phẩm sau hiệu chỉnh đạt 19/19 test PASS. Database khôi phục được và đăng nhập thành công.
 
 #### 2.2. Ưu điểm
@@ -87,20 +87,20 @@ Mức độ hoàn thành được xem xét dựa trên chất lượng sản ph�
 - Chưa kiểm tra kỹ cấu trúc và tính đầy đủ của mã nguồn trước khi nộp.
 - Một số cấu hình, khai báo module và thành phần chức năng chưa hoàn chỉnh.
 - Có lỗi workflow, phân quyền và kiểm soát trạng thái; tài liệu kiểm thử và minh chứng chưa đồng nhất.
-- Trưởng nhóm phải trực tiếp hỗ trợ khắc phục tương đối nhiều lỗi kỹ thuật.
+- Em phải trực tiếp hỗ trợ khắc phục tương đối nhiều lỗi kỹ thuật.
 - Chưa đáp ứng đầy đủ deadline.
 - Chưa hoàn tất đối chiếu dữ liệu và filestore sau Restore.
 
 #### 2.4. Kết quả đánh giá
 
-| Tiêu chí                                  |   Kết quả |
-| ----------------------------------------- | --------: |
-| Mức độ hoàn thành sản phẩm sau hiệu chỉnh |       95% |
-| Mức độ đáp ứng deadline                   |       90% |
-| Điểm tổng hợp                             | **93,5%** |
-| Xếp loại đề xuất                          |   **Khá** |
+| Tiêu chí | Kết quả |
+|---|---:|
+| Mức độ hoàn thành sản phẩm sau hiệu chỉnh | 95% |
+| Mức độ đáp ứng deadline | 90% |
+| Điểm tổng hợp | **93,5%** |
+| Xếp loại | **Khá** |
 
-**Nhận xét chung:** Có thực hiện nhiệm vụ và phối hợp hoàn thiện sản phẩm. Tuy nhiên, khả năng tự kiểm soát chất lượng, xử lý lỗi và quản lý tiến độ còn hạn chế. Kết quả cuối cùng có sự đóng góp đáng kể từ trưởng nhóm, chưa phản ánh hoàn toàn năng lực thực hiện độc lập.
+**Nhận xét chung:** Nhật có thực hiện nhiệm vụ và phối hợp hoàn thiện sản phẩm. Tuy nhiên, khả năng tự kiểm soát chất lượng, xử lý lỗi và quản lý tiến độ còn hạn chế. Kết quả cuối cùng có sự hỗ trợ đáng kể từ em, nên chưa phản ánh hoàn toàn năng lực thực hiện độc lập của Nhật.
 
 ### 3. Dương Vĩnh Hưng
 
@@ -112,35 +112,35 @@ Mức độ hoàn thành được xem xét dựa trên chất lượng sản ph�
 - Xây dựng tài liệu hướng dẫn, báo cáo kiểm thử và Backup/Restore.
 - Quản lý mã nguồn trên GitHub và nhiệm vụ trên Jira.
 - Chủ động khắc phục phần lớn lỗi sau lần review đầu tiên.
-- Sau khi trưởng nhóm hỗ trợ sửa cấu hình và bảo mật, kiểm thử trên database sạch đạt 12/12 test PASS.
+- Sau khi em hỗ trợ sửa cấu hình và bảo mật, kiểm thử trên database sạch đạt 12/12 test PASS.
 
 #### 3.2. Ưu điểm
 
 - Có trách nhiệm, thái độ hợp tác tốt và khả năng thực hiện nhiệm vụ kỹ thuật.
 - Chủ động tiếp thu phản hồi, tự khắc phục phần lớn lỗi được phát hiện.
 - Tài liệu và minh chứng tương đối đầy đủ.
-- Mức độ phụ thuộc vào trưởng nhóm thấp hơn Nhật.
+- Mức độ phụ thuộc vào sự hỗ trợ của em thấp hơn Nhật.
 - Sản phẩm sau hiệu chỉnh đáp ứng các yêu cầu chính.
 
 #### 3.3. Hạn chế
 
 - Biến môi trường trong `.env.example` chưa đồng nhất với `compose.yaml`.
 - Tồn tại lỗ hổng bỏ qua phê duyệt bằng `default_state` trước hiệu chỉnh.
-- Trưởng nhóm phải hỗ trợ sửa lỗi bảo mật và bổ sung Regression Test.
+- Em phải hỗ trợ sửa lỗi bảo mật và bổ sung Regression Test.
 - Kiểm thử khi nâng cấp module còn gặp lỗi khởi tạo dữ liệu (`autopost_bills`), chưa được giải quyết độc lập.
 - Backup/Restore được ghi nhận theo báo cáo thành viên, chưa được kiểm chứng độc lập.
 - Mức độ đáp ứng deadline chưa đạt tối đa, tương đương Nhật.
 
 #### 3.4. Kết quả đánh giá
 
-| Tiêu chí                    |   Kết quả |
-| --------------------------- | --------: |
-| Mức độ hoàn thành công việc |       95% |
-| Mức độ đáp ứng deadline     |       90% |
-| Điểm tổng hợp               | **93,5%** |
-| Xếp loại đề xuất            |   **Tốt** |
+| Tiêu chí | Kết quả |
+|---|---:|
+| Mức độ hoàn thành công việc | 95% |
+| Mức độ đáp ứng deadline | 90% |
+| Điểm tổng hợp | **93,5%** |
+| Xếp loại | **Tốt** |
 
-**Nhận xét chung:** Có năng lực thực hiện công việc, trách nhiệm và khả năng tiếp thu phản hồi tốt. Dù cùng điểm tổng hợp với Nhật, Hưng được đánh giá định tính cao hơn nhờ chủ động tự khắc phục phần lớn lỗi và ít phụ thuộc vào trưởng nhóm. Cần nâng cao khả năng tự kiểm thử, kiểm soát chất lượng và tuân thủ deadline.
+**Nhận xét chung:** Hưng có năng lực thực hiện công việc, trách nhiệm và khả năng tiếp thu phản hồi tốt. Dù cùng điểm tổng hợp với Nhật, em đánh giá Hưng cao hơn về mặt định tính vì Hưng chủ động tự khắc phục phần lớn lỗi và ít phụ thuộc vào sự hỗ trợ của em. Hưng cần nâng cao khả năng tự kiểm thử, kiểm soát chất lượng và tuân thủ deadline.
 
 ### 4. Nguyễn Trọng Sơn
 
@@ -150,7 +150,9 @@ Mức độ hoàn thành được xem xét dựa trên chất lượng sản ph�
 - Cập nhật trạng thái nhiệm vụ trên Jira.
 - Nộp sản phẩm có cấu trúc mã nguồn, tài liệu và minh chứng thực hành.
 
-Theo ghi nhận của trưởng nhóm, sản phẩm có dấu hiệu sao chép từ bài thực hành cá nhân của trưởng nhóm. Thành viên chưa chứng minh đầy đủ quá trình tự thực hiện các nội dung chuyên môn. Phạm vi sao chép cần được đối chiếu và xác nhận trước khi chốt đánh giá chính thức.
+Qua quá trình review và đối chiếu trực tiếp với bài thực hành cá nhân của em, em xác định sản phẩm Sơn nộp trong tuần 1 đã sao chép phần lớn cấu trúc thư mục, mã nguồn, tài liệu và nội dung kiểm thử từ bài của em. Lịch sử commit và Pull Request chỉ chứng minh việc đưa sản phẩm lên GitHub, không thể hiện một quá trình phát triển độc lập tương ứng với khối lượng kỹ thuật đã nộp. Vì vậy, em không ghi nhận các phần bị sao chép là đóng góp chuyên môn độc lập của Sơn.
+
+**Căn cứ đối chiếu:** Pull Request #1 là bài thực hành cá nhân của em; Pull Request #6 là bài Sơn nộp. Em đã đối chiếu nội dung trong mục **Files changed**, cấu trúc module, mã nguồn, tài liệu, kiểm thử và minh chứng giữa hai bài trước khi đưa ra kết luận trên.
 
 #### 4.2. Ưu điểm
 
@@ -159,37 +161,37 @@ Theo ghi nhận của trưởng nhóm, sản phẩm có dấu hiệu sao chép t
 
 #### 4.3. Hạn chế
 
-**a. Tính độc lập trong thực hiện nhiệm vụ:** Bài thực hành cá nhân nhằm giúp từng thành viên xây dựng kiến thức và kỹ năng. Việc nộp sản phẩm của người khác thay cho sản phẩm tự thực hiện, nếu được xác nhận, không đáp ứng mục tiêu này.
+**a. Tính độc lập trong thực hiện nhiệm vụ:** Bài thực hành cá nhân nhằm giúp từng thành viên xây dựng kiến thức và kỹ năng. Sơn đã nộp lại phần lớn sản phẩm được sao chép từ bài của em thay cho kết quả tự thực hiện, nên không đáp ứng mục tiêu học tập và yêu cầu về tính độc lập của bài cá nhân.
 
-**b. Mức độ đóng góp thực tế:** Chưa đủ căn cứ ghi nhận các thành phần kỹ thuật đã nộp là kết quả độc lập. Commit, push và Pull Request không tự chứng minh việc phát triển hệ thống.
+**b. Mức độ đóng góp thực tế:** Chưa đủ căn cứ ghi nhận các thành phần kỹ thuật đã nộp là kết quả lao động độc lập. Commit, push và Pull Request không tự chứng minh việc phát triển hệ thống.
 
 **c. Khả năng làm chủ sản phẩm:** Chưa có đủ minh chứng về khả năng tự triển khai Odoo, phát triển Custom Module, xây dựng workflow và phân quyền, xử lý lỗi, kiểm thử, xây dựng tài liệu và minh chứng cá nhân.
 
-**d. Tính công bằng:** Nếu việc sao chép được xác nhận, đánh giá tương đương với sản phẩm tự thực hiện sẽ không phản ánh đúng công sức của các thành viên.
+**d. Tính công bằng:** Việc đánh giá sản phẩm sao chép tương đương với sản phẩm tự thực hiện sẽ không phản ánh đúng công sức của các thành viên và làm sai lệch kết quả đánh giá nội bộ của nhóm.
 
 **e. Rủi ro dự án nhóm:** Việc chưa chứng minh năng lực độc lập có thể làm tăng khối lượng hỗ trợ của các thành viên khác và ảnh hưởng tiến độ, chất lượng dự án.
 
 #### 4.4. Đánh giá mức độ đóng góp cá nhân
 
-| Nội dung đánh giá                  | Điểm tối đa | Điểm ghi nhận tạm thời |
-| ---------------------------------- | ----------: | ---------------------: |
-| Tự thực hiện các bài Lab           |          40 |                      0 |
-| Hiểu và làm chủ mã nguồn           |          20 |                      0 |
-| Tự kiểm thử và xử lý lỗi           |          15 |                      0 |
-| Tự xây dựng tài liệu và minh chứng |          15 |                      0 |
-| Thực hiện GitHub và Jira           |          10 |                     10 |
-| **Tổng cộng**                      |     **100** |                 **10** |
+| Nội dung đánh giá | Điểm tối đa | Điểm ghi nhận |
+|---|---:|---:|
+| Tự thực hiện các bài Lab | 40 | 0 |
+| Hiểu và làm chủ mã nguồn | 20 | 0 |
+| Tự kiểm thử và xử lý lỗi | 15 | 0 |
+| Tự xây dựng tài liệu và minh chứng | 15 | 0 |
+| Thực hiện GitHub và Jira | 10 | 10 |
+| **Tổng cộng** | **100** | **10** |
 
-Mức điểm trên là đề xuất có điều kiện, áp dụng nếu xác nhận sao chép phần lớn hoặc toàn bộ sản phẩm và chưa chứng minh được đóng góp độc lập. Điểm 0 tạm thời phản ánh thiếu minh chứng, không phải kết luận thành viên không có năng lực. Có thể điều chỉnh sau giải trình. Đây là bảng phân tích riêng để làm rõ phần đóng góp chưa được xác minh, không phải thang điểm chung đã được giảng viên phê duyệt.
+Mức điểm trên là kết quả đánh giá của em đối với phần đóng góp thực tế trong bài cá nhân tuần 1. Em chỉ ghi nhận 10 điểm cho việc thực hiện GitHub và Jira; các phần chuyên môn còn lại không được ghi nhận vì sản phẩm nộp không thể hiện quá trình thực hiện độc lập. Bảng điểm này dùng để đánh giá đóng góp nội bộ của nhóm, không thay thế thang điểm chính thức của giảng viên và không phải kết luận về năng lực chung của Sơn ngoài phạm vi bài nộp tuần 1.
 
 #### 4.5. Kết quả đánh giá
 
-| Tiêu chí                            |                  Kết quả |
-| ----------------------------------- | -----------------------: |
-| Mức độ hoàn thành công việc cá nhân |           10% (tạm thời) |
-| Mức độ đáp ứng deadline             |          100% (tạm tính) |
-| Điểm tổng hợp                       |                  **37%** |
-| Xếp loại đề xuất                    | **Không đạt (tạm thời)** |
+| Tiêu chí | Kết quả |
+|---|---:|
+| Mức độ hoàn thành công việc cá nhân | 10% |
+| Mức độ đáp ứng deadline | 100% |
+| Điểm tổng hợp | **37%** |
+| Xếp loại | **Không đạt** |
 
 #### 4.6. Yêu cầu cải thiện
 
@@ -199,16 +201,18 @@ Mức điểm trên là đề xuất có điều kiện, áp dụng nếu xác n
 - Chủ động nghiên cứu, xử lý lỗi và chịu trách nhiệm trực tiếp với nhiệm vụ được giao.
 - Đáp ứng yêu cầu chất lượng, tiến độ và tính độc lập.
 
-**Nhận xét chung:** Chưa chứng minh được mức đóng góp chuyên môn tương ứng với sản phẩm đã nộp. Đề xuất chưa nghiệm thu chính thức cho đến khi có giải trình và minh chứng phù hợp. Kết quả đánh giá có thể điều chỉnh theo bằng chứng thực tế.
+**Nhận xét chung:** Em không nghiệm thu bài cá nhân tuần 1 của Sơn vì sản phẩm đã nộp sao chép phần lớn từ bài của em và không chứng minh được mức đóng góp chuyên môn độc lập tương ứng. Sơn cần thực hiện lại các nội dung cốt lõi bằng năng lực cá nhân và cung cấp minh chứng về quá trình thực hiện trước khi em xem xét nghiệm thu lại.
 
 ## IV. Tổng hợp kết quả đánh giá thành viên
 
-| STT | Thành viên       | Công việc (70%) | Deadline (30%) | Tổng hợp | Xếp loại đề xuất     |
-| --: | ---------------- | --------------: | -------------: | -------: | -------------------- |
-|   1 | Trương Anh Tuấn  |            100% |           100% |     100% | Tốt                  |
-|   2 | Nhật             |             95% |            90% |    93,5% | Khá                  |
-|   3 | Dương Vĩnh Hưng  |             95% |            90% |    93,5% | Tốt                  |
-|   4 | Nguyễn Trọng Sơn |             10% |           100% |      37% | Không đạt (tạm thời) |
+| STT | Thành viên | Công việc (70%) | Deadline (30%) | Tổng hợp | Xếp loại |
+|---:|---|---:|---:|---:|---|
+| 1 | Trương Anh Tuấn | 100% | 100% | 100% | Tốt |
+| 2 | Nhật | 95% | 90% | 93,5% | Khá |
+| 3 | Dương Vĩnh Hưng | 95% | 90% | 93,5% | Tốt |
+| 4 | Nguyễn Trọng Sơn | 10% | 100% | 37% | Không đạt |
+
+**Lưu ý:** Em xác định mức đáp ứng deadline của Nhật và Hưng cùng là 90%, của em và Sơn là 100%. Điểm của Sơn phản ánh phần đóng góp độc lập được ghi nhận trong bài cá nhân tuần 1 sau khi em đối chiếu mã nguồn, tài liệu, minh chứng và lịch sử Git. Xếp loại của Nhật và Hưng khác nhau do mức độ chủ động và khả năng làm việc độc lập khác nhau.
 
 ## V. Đánh giá chung tình hình nhóm
 
@@ -223,9 +227,9 @@ Mức điểm trên là đề xuất có điều kiện, áp dụng nếu xác n
 ### 5.2. Những vấn đề còn tồn đọng
 
 - Năng lực thực hiện độc lập và khả năng tự kiểm soát chất lượng chưa đồng đều.
-- Trưởng nhóm phải dành nhiều thời gian hỗ trợ và trực tiếp sửa lỗi.
+- Em phải dành nhiều thời gian hỗ trợ và trực tiếp sửa lỗi.
 - Việc đáp ứng deadline chưa đồng đều.
-- Cần xác minh tính độc lập và nguồn gốc sản phẩm của Sơn.
+- Bài cá nhân tuần 1 của Sơn không đạt yêu cầu về tính độc lập do sao chép phần lớn sản phẩm của em.
 - Còn hạn chế về kiểm thử nâng cấp module và xác minh dữ liệu sau Backup/Restore.
 - Cần xác nhận trạng thái Merge Pull Request và hoàn thành nhiệm vụ trên Jira.
 - Cần thiết lập cơ chế kiểm tra tiến độ trung gian hiệu quả hơn.
@@ -236,21 +240,21 @@ Tuần 1 chủ yếu tập trung vào thực hành cá nhân và xây dựng n�
 
 ## VI. Kế hoạch công việc tuần 2
 
-| STT | Nội dung                                   | Phụ trách                 | Kết quả mong đợi                      |
-| --: | ------------------------------------------ | ------------------------- | ------------------------------------- |
-|   1 | Hoàn tất nghiệm thu bài thực hành cá nhân  | Trưởng nhóm và thành viên | Sản phẩm đạt yêu cầu                  |
-|   2 | Xử lý Pull Request và cập nhật Jira        | Trưởng nhóm               | Đồng bộ trạng thái                    |
-|   3 | Xác minh đóng góp của Sơn                  | Trưởng nhóm và Sơn        | Có căn cứ đánh giá chính thức         |
-|   4 | Thống nhất phạm vi, yêu cầu dự án chung    | Toàn nhóm                 | Xác định mục tiêu dự án               |
-|   5 | Phân tích yêu cầu nghiệp vụ và hệ thống    | Toàn nhóm                 | Nội dung yêu cầu ban đầu              |
-|   6 | Phân chia nhiệm vụ theo năng lực           | Trưởng nhóm               | Rõ trách nhiệm và deadline            |
-|   7 | Thiết lập backlog và nhiệm vụ Jira         | Toàn nhóm                 | Quản lý tiến độ minh bạch             |
-|   8 | Thống nhất quy trình GitHub và Code Review | Toàn nhóm                 | Đảm bảo chất lượng mã nguồn           |
-|   9 | Thiết lập mốc kiểm tra trung gian          | Trưởng nhóm               | Phát hiện vấn đề sớm                  |
-|  10 | Họp đánh giá tuần tiếp theo                | Toàn nhóm                 | Tổng hợp tiến độ, điều chỉnh kế hoạch |
+| STT | Nội dung | Phụ trách | Kết quả mong đợi |
+|---:|---|---|---|
+| 1 | Hoàn tất nghiệm thu bài thực hành cá nhân | Trưởng nhóm và thành viên | Sản phẩm đạt yêu cầu |
+| 2 | Xử lý Pull Request và cập nhật Jira | Trưởng nhóm | Đồng bộ trạng thái |
+| 3 | Yêu cầu Sơn thực hiện lại các nội dung cốt lõi của bài cá nhân | Sơn, trưởng nhóm kiểm tra | Chứng minh được quá trình thực hiện độc lập |
+| 4 | Thống nhất phạm vi, yêu cầu dự án chung | Toàn nhóm | Xác định mục tiêu dự án |
+| 5 | Phân tích yêu cầu nghiệp vụ và hệ thống | Toàn nhóm | Nội dung yêu cầu ban đầu |
+| 6 | Phân chia nhiệm vụ theo năng lực | Trưởng nhóm | Rõ trách nhiệm và deadline |
+| 7 | Thiết lập backlog và nhiệm vụ Jira | Toàn nhóm | Quản lý tiến độ minh bạch |
+| 8 | Thống nhất quy trình GitHub và Code Review | Toàn nhóm | Đảm bảo chất lượng mã nguồn |
+| 9 | Thiết lập mốc kiểm tra trung gian | Trưởng nhóm | Phát hiện vấn đề sớm |
+| 10 | Họp đánh giá tuần tiếp theo | Toàn nhóm | Tổng hợp tiến độ, điều chỉnh kế hoạch |
 
 ## VII. Kết luận
 
-Tuần 1 nhóm có đạt kết quả tích cực trong xây dựng nền tảng kỹ thuật Odoo ERP và quy trình quản lý GitHub, Jira. Tuấn và Hưng thể hiện trách nhiệm và tính chủ động tốt. Nhật hoàn thành phần lớn nội dung sau hỗ trợ nhưng cần cải thiện khả năng tự kiểm soát chất lượng. Nhật và Hưng cùng cần cải thiện việc đáp ứng deadline.
+Tuần 1 đạt kết quả tích cực trong xây dựng nền tảng kỹ thuật Odoo ERP và quy trình quản lý GitHub, Jira. Tuấn và Hưng thể hiện trách nhiệm và tính chủ động tốt. Nhật hoàn thành phần lớn nội dung sau hỗ trợ nhưng cần cải thiện khả năng tự kiểm soát chất lượng. Nhật và Hưng cùng cần cải thiện việc đáp ứng deadline.
 
-Đối với Sơn, cần xác minh tính độc lập của sản phẩm và đóng góp thực tế trước khi nghiệm thu chính thức. Trong các tuần tiếp theo, nhóm cần nâng cao trách nhiệm cá nhân, phân bổ công việc hợp lý, kiểm soát tiến độ thường xuyên và đảm bảo đánh giá phản ánh đúng đóng góp của từng thành viên.
+Đối với Sơn, em xác định bài cá nhân tuần 1 không đạt yêu cầu về tính độc lập vì đã sao chép phần lớn sản phẩm của em. Em không nghiệm thu bài này và yêu cầu Sơn thực hiện lại các nội dung cốt lõi, đồng thời cung cấp lịch sử thực hiện và minh chứng do chính mình tạo ra. Trong các tuần tiếp theo, nhóm cần nâng cao trách nhiệm cá nhân, phân bổ công việc hợp lý, kiểm soát tiến độ thường xuyên và bảo đảm kết quả đánh giá phản ánh đúng đóng góp của từng thành viên.
