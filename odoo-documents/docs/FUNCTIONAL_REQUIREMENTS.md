@@ -36,9 +36,9 @@ The source specification lists seven candidate functions for the Odoo Documents 
 | DOC-FR-06      | Classify documents and suggest folder locations using an AI model |
 | DOC-FR-07      | Extract structured metadata using an AI model                     |
 
-For planning purposes, DOC-FR-01, DOC-FR-02, DOC-FR-04, and DOC-FR-06 are proposed for the initial MVP. This scope covers folder organization, document upload, permission-based access, and one AI capability: document classification and folder suggestion. DOC-FR-03 is proposed as Should Have, DOC-FR-05 as Could Have, and DOC-FR-07 as a Later phase because it requires agreed metadata schemas and separate model evaluation.
+For planning purposes, the team prioritizes DOC-FR-01, DOC-FR-02, DOC-FR-04, and DOC-FR-06 for the first implementation increment. This prioritization defines the delivery order only. The final mandatory scope remains DOC-FR-01 through DOC-FR-07, including both DOC-AI-01 and DOC-AI-02.
 
-The team leader has approved the Week 2 MVP scope as PFR-01, PFR-02, PFR-04, and PFR-06. PFR-03 is assigned to the second iteration, while PFR-05 and PFR-07 are deferred to a later phase. Detailed policies that have not yet been approved remain pending and must not be treated as implementation commitments.
+The team leader has approved the first implementation increment as PFR-01, PFR-02, PFR-04, and PFR-06. PFR-03, PFR-05, and PFR-07 are scheduled for later implementation increments but remain mandatory final-scope requirements. Detailed policies that have not yet been approved remain pending and must not be treated as implementation commitments.
 
 ## 2. Actors Analysis
 
@@ -307,15 +307,15 @@ The MoSCoW method is used to classify requirements into four priority levels:
 
 The following prioritization has been approved for the Week 2 implementation scope.
 
-| Requirement ID | Delivery Phase Priority | Reason                          |
-| -------------- | ----------------------- | ------------------------------- | --------------------------------------------------------------------------------------------------- |
-| PFR-01         | Week 2 MVP              | Must Have                       | Folder organization provides the structure on which the other document-management workflows depend. |
-| PFR-02         | Week 2 MVP              | Must Have                       | Uploading documents is a basic capability for creating and managing document records.               |
-| PFR-03         | Second iteration        | Should Have                     | Version management is valuable but can follow the basic upload and access workflows.                |
-| PFR-04         | Week 2 MVP              | Must Have                       | Permission-based access is a fundamental security requirement for document sharing and retrieval.   |
-| PFR-05         | Later phase             | Could Have                      | Advanced archival and deletion policies require additional lifecycle decisions.                     |
-| PFR-06         | Week 2 MVP              | Must Have                       | AI classification and folder suggestion provide the selected AI capability for the initial scope.   |
-| PFR-07         | Later phase             | Won't Have in current iteration | AI metadata extraction requires agreed schemas and a separate model evaluation process.             |
+| Requirement ID | Delivery Phase Priority        | Reason                  |
+| -------------- | ------------------------------ | ----------------------- | -------------------------------------------------------------------------------------------------------------- | --- |
+| PFR-01         | Week 2 MVP                     | Must Have               | Folder organization provides the structure on which the other document-management workflows depend.            |
+| PFR-02         | Week 2 MVP                     | Must Have               | Uploading documents is a basic capability for creating and managing document records.                          |
+| PFR-03         | Later implementation increment | Must Have (final scope) | Version management is required for immutable history and source traceability.                                  |     |
+| PFR-04         | Week 2 MVP                     | Must Have               | Permission-based access is a fundamental security requirement for document sharing and retrieval.              |
+| PFR-05         | Later implementation increment | Must Have (final scope) | Lifecycle controls are mandatory; detailed retention and deletion policies remain pending G0 approval.         |     |
+| PFR-06         | Week 2 MVP                     | Must Have               | AI classification and folder suggestion provide the selected AI capability for the initial scope.              |
+| PFR-07         | Later implementation increment | Must Have (final scope) | Metadata extraction is the second mandatory AI capability; schema and data feasibility must be approved at G0. |     |
 
 This prioritization defines the current delivery boundary. Any expansion of the MVP must be reviewed and approved before implementation.
 
@@ -323,14 +323,14 @@ This prioritization defines the current delivery boundary. Any expansion of the 
 
 The approved delivery scope is interpreted as follows:
 
-1. **Week 2 MVP:** PFR-01, PFR-02, PFR-04, and PFR-06.
-2. **Second iteration:** PFR-03.
-3. **Later phase:** PFR-05 and PFR-07.
-4. **Pending policy decisions:** Detailed behavior, technical constraints, performance thresholds, retention periods, and other unapproved policies must be confirmed before implementation.
+1. **First implementation increment:** PFR-01, PFR-02, PFR-04, and PFR-06.
+2. **Later implementation increments:** PFR-03, PFR-05, and PFR-07.
+3. **Final mandatory scope:** PFR-01 through PFR-07; both PFR-06 / DOC-AI-01 and PFR-07 / DOC-AI-02 are mandatory.
+4. **Pending policy decisions:** Detailed behavior, technical constraints, performance thresholds, retention periods, metadata schemas, and other unapproved policies must be confirmed before implementation.
 
-PFR-06 is the selected AI capability for the current MVP. PFR-07 is not included in the current implementation scope.
+PFR-06 is selected for the first AI implementation increment. PFR-07 remains part of the mandatory final scope and will be implemented after its metadata schemas, dataset feasibility, and evaluation protocol are approved at G0..
 
-## 6. Out of Scope and Pending Team Decisions
+## 6. Deferred Implementation and Pending Team Decisions
 
 This section distinguishes between requirements that must be preserved and details that are not yet sufficiently defined.
 
@@ -379,7 +379,7 @@ The following matrix connects the proposed functional requirements to their orig
 
 This analysis identifies three primary actors and seven candidate functional requirements for the Odoo Documents project.
 
-The approved Week 2 MVP consists of PFR-01, PFR-02, PFR-04, and PFR-06. PFR-03 is scheduled for the second iteration, while PFR-05 and PFR-07 are deferred to a later phase. PFR-06 is the selected AI capability and must provide document classification and folder suggestions with permission validation and human confirmation.
+The first implementation increment prioritizes PFR-01, PFR-02, PFR-04, and PFR-06. The final mandatory scope remains PFR-01 through PFR-07. PFR-06 / DOC-AI-01 is the first AI capability to be implemented, while PFR-07 / DOC-AI-02 follows after G0 approval of its schemas, dataset feasibility, and evaluation protocol. Both AI capabilities require permission validation, source traceability, and human confirmation.
 
 Unresolved policies, including retention periods, detailed permission inheritance, performance thresholds, and metadata schemas, remain pending and must not be treated as confirmed implementation requirements.
 
