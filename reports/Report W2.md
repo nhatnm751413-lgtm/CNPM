@@ -13,57 +13,59 @@ Trong tuần 2, nhóm chuyển từ bài thực hành cá nhân sang triển kha
 - Khởi tạo cấu trúc dự án chung trong thư mục `odoo-documents`.
 - Khảo sát khả năng tái sử dụng chức năng native của Odoo 19 Community.
 - Phân tích actor, yêu cầu chức năng và mức độ ưu tiên.
-- Xác định chức năng AI chính cho MVP.
+- Xác định hai chức năng AI bắt buộc và thứ tự ưu tiên triển khai.
 - Xây dựng yêu cầu bảo mật và tiêu chí chấp nhận.
-- Thống nhất phạm vi MVP và các chức năng để dành cho giai đoạn sau.
+- Thống nhất phạm vi cuối cùng gồm bảy chức năng bắt buộc và phân chia thứ tự triển khai theo từng increment.
 - Quản lý nhiệm vụ trên Jira và bàn giao kết quả qua Pull Request.
 
 ## II. Phạm vi đã thống nhất
 
 Nhóm đã thống nhất phạm vi MVP hiện tại gồm:
 
-| Mã | Chức năng | Trạng thái |
-|---|---|---|
-| PFR-01 | Quản lý cấu trúc thư mục tài liệu | Week 2 MVP |
-| PFR-02 | Tải lên và quản lý tài liệu | Week 2 MVP |
-| PFR-04 | Phân quyền truy cập tài liệu | Week 2 MVP |
-| PFR-06 | Phân loại tài liệu và đề xuất thư mục bằng AI | Week 2 MVP – chức năng AI chính |
-| PFR-03 | Quản lý phiên bản tài liệu | Vòng phát triển tiếp theo |
-| PFR-05 | Lưu trữ, retention và xóa tài liệu nâng cao | Giai đoạn sau |
-| PFR-07 | Trích xuất metadata bằng AI | Giai đoạn sau |
+| Mã     | Chức năng                                | Trạng thái                                             |
+| ------ | ---------------------------------------- | ------------------------------------------------------ |
+| PFR-01 | Quản lý cấu trúc thư mục tài liệu        | Increment đầu tiên — Bắt buộc                          |
+| PFR-02 | Tải lên và quản lý tài liệu              | Increment đầu tiên — Bắt buộc                          |
+| PFR-03 | Quản lý phiên bản tài liệu               | Increment tiếp theo — Bắt buộc trong phạm vi cuối cùng |
+| PFR-04 | Phân quyền truy cập tài liệu             | Increment đầu tiên — Bắt buộc                          |
+| PFR-05 | Lưu trữ, retention và xử lý xóa          | Increment tiếp theo — Bắt buộc trong phạm vi cuối cùng |
+| PFR-06 | AI phân loại tài liệu và đề xuất thư mục | AI triển khai trước — Bắt buộc                         |
+| PFR-07 | AI trích metadata theo schema            | AI triển khai sau — Bắt buộc trong phạm vi cuối cùng   |
 
 Nền tảng native được lựa chọn là `ir.attachment`, `base` và `mail`. Module `documents` không có trong môi trường Odoo 19 Community mà nhóm đã khảo sát, vì vậy nhóm phải phát triển add-on riêng và không phụ thuộc vào module Enterprise.
+
+Việc phân chia “increment đầu tiên” và “increment tiếp theo” chỉ thể hiện thứ tự triển khai. Cả PFR-01 đến PFR-07, bao gồm DOC-AI-01 và DOC-AI-02, đều thuộc phạm vi bắt buộc cuối cùng theo bộ yêu cầu giảng viên cung cấp.
 
 ## III. Kết quả công việc chung
 
 ### 3.1. Sản phẩm đã hoàn thành
 
-| Jira | Người phụ trách | Kết quả bàn giao | Pull Request | Trạng thái |
-|---|---|---|---:|---|
-| KAN-23 | Trương Anh Tuấn | Khởi tạo cấu trúc dự án, README và quy trình làm việc chung | #8 | Merged |
-| KAN-24 | Nhật | Khảo sát Documents native, `ir.attachment` và lập bảng Native/Custom | #13 | Merged |
-| KAN-25 | Dương Vĩnh Hưng | Phân tích actor, yêu cầu chức năng, MoSCoW và truy vết yêu cầu | #9 | Merged |
-| KAN-26 | Nguyễn Trọng Sơn | Phân tích yêu cầu AI, dữ liệu, baseline, tiêu chí đánh giá và xác nhận người dùng | #18 | Merged |
-| KAN-27 | Võ Nguyễn Anh Chương | Phân tích bảo mật, ma trận quyền và tiêu chí chấp nhận | #10 | Merged |
+| Jira   | Người phụ trách      | Kết quả bàn giao                                                                  | Pull Request | Trạng thái |
+| ------ | -------------------- | --------------------------------------------------------------------------------- | -----------: | ---------- |
+| KAN-23 | Trương Anh Tuấn      | Khởi tạo cấu trúc dự án, README và quy trình làm việc chung                       |           #8 | Merged     |
+| KAN-24 | Nhật                 | Khảo sát Documents native, `ir.attachment` và lập bảng Native/Custom              |          #13 | Merged     |
+| KAN-25 | Dương Vĩnh Hưng      | Phân tích actor, yêu cầu chức năng, MoSCoW và truy vết yêu cầu                    |           #9 | Merged     |
+| KAN-26 | Nguyễn Trọng Sơn     | Phân tích yêu cầu AI, dữ liệu, baseline, tiêu chí đánh giá và xác nhận người dùng |          #18 | Merged     |
+| KAN-27 | Võ Nguyễn Anh Chương | Phân tích bảo mật, ma trận quyền và tiêu chí chấp nhận                            |          #10 | Merged     |
 
-Ngoài ra, phạm vi MVP đã được em chốt và đồng bộ lại trong tài liệu yêu cầu qua Pull Request #11. Kết quả cuối cùng thống nhất PFR-01, PFR-02, PFR-04 và PFR-06 thuộc MVP hiện tại; PFR-03, PFR-05 và PFR-07 chưa được đưa vào phạm vi lập trình hiện tại.
+Ngoài ra, thứ tự triển khai ban đầu đã được em chốt và đồng bộ trong tài liệu yêu cầu qua Pull Request #11. PFR-01, PFR-02, PFR-04 và PFR-06 được ưu tiên cho increment đầu tiên; PFR-03, PFR-05 và PFR-07 được triển khai ở các increment tiếp theo nhưng vẫn thuộc phạm vi bắt buộc cuối cùng của đề tài.
 
 ### 3.2. Tỷ lệ hoàn thành
 
-| Phạm vi đánh giá | Tỷ lệ | Căn cứ |
-|---|---:|---|
-| Kế hoạch riêng của Week 2 | **100%** | 5/5 nhiệm vụ phân tích và khởi tạo đã có sản phẩm, Pull Request và được merge |
-| Tiến độ toàn bộ dự án Documents | **35%** | Đã hoàn thành baseline, phạm vi và tài liệu phân tích; chưa hoàn thành add-on, giao diện, AI, kiểm thử và tích hợp |
+| Phạm vi đánh giá                |    Tỷ lệ | Căn cứ                                                                                                             |
+| ------------------------------- | -------: | ------------------------------------------------------------------------------------------------------------------ |
+| Kế hoạch riêng của Week 2       | **100%** | 5/5 nhiệm vụ phân tích và khởi tạo đã có sản phẩm, Pull Request và được merge                                      |
+| Tiến độ toàn bộ dự án Documents |  **35%** | Đã hoàn thành baseline, phạm vi và tài liệu phân tích; chưa hoàn thành add-on, giao diện, AI, kiểm thử và tích hợp |
 
 Tỷ lệ 100% chỉ phản ánh các đầu việc đã cam kết trong tuần 2. Nhóm chưa thể coi dự án đã gần hoàn thành vì phần lập trình, kiểm thử và nghiệm thu chức năng chưa được thực hiện.
 
 ## IV. Phương pháp đánh giá thành viên
 
-| Tiêu chí | Trọng số |
-|---|---:|
-| Mức độ hoàn thành công việc | 70% |
-| Mức độ đáp ứng deadline | 30% |
-| **Tổng cộng** | **100%** |
+| Tiêu chí                    | Trọng số |
+| --------------------------- | -------: |
+| Mức độ hoàn thành công việc |      70% |
+| Mức độ đáp ứng deadline     |      30% |
+| **Tổng cộng**               | **100%** |
 
 Điểm tổng hợp = Điểm công việc × 70% + Điểm deadline × 30%.
 
@@ -98,12 +100,12 @@ Em đánh giá dựa trên sản phẩm được merge, mức độ phù hợp v
 
 #### 1.4. Kết quả đánh giá
 
-| Tiêu chí | Kết quả |
-|---|---:|
-| Mức độ hoàn thành công việc | 100% |
-| Mức độ đáp ứng deadline | 100% |
-| Điểm tổng hợp | **100%** |
-| Xếp loại | **Tốt** |
+| Tiêu chí                    |  Kết quả |
+| --------------------------- | -------: |
+| Mức độ hoàn thành công việc |     100% |
+| Mức độ đáp ứng deadline     |     100% |
+| Điểm tổng hợp               | **100%** |
+| Xếp loại                    |  **Tốt** |
 
 **Nhận xét chung:** Em hoàn thành đầy đủ nhiệm vụ chuyên môn và trách nhiệm trưởng nhóm trong tuần 2. Trọng tâm tiếp theo của em là chuyển baseline tài liệu thành kiến trúc và kế hoạch lập trình có thể kiểm thử được.
 
@@ -133,12 +135,12 @@ Em đánh giá dựa trên sản phẩm được merge, mức độ phù hợp v
 
 #### 2.4. Kết quả đánh giá
 
-| Tiêu chí | Kết quả |
-|---|---:|
-| Mức độ hoàn thành công việc | 95% |
-| Mức độ đáp ứng deadline | 100% |
-| Điểm tổng hợp | **96,5%** |
-| Xếp loại | **Tốt** |
+| Tiêu chí                    |   Kết quả |
+| --------------------------- | --------: |
+| Mức độ hoàn thành công việc |       95% |
+| Mức độ đáp ứng deadline     |      100% |
+| Điểm tổng hợp               | **96,5%** |
+| Xếp loại                    |   **Tốt** |
 
 **Nhận xét chung:** Nhật hoàn thành tốt nhiệm vụ khảo sát native Odoo và cung cấp được căn cứ kỹ thuật cần thiết. Kết quả này là nền tảng trực tiếp cho thiết kế add-on ở tuần tiếp theo.
 
@@ -168,12 +170,12 @@ Em đánh giá dựa trên sản phẩm được merge, mức độ phù hợp v
 
 #### 3.4. Kết quả đánh giá
 
-| Tiêu chí | Kết quả |
-|---|---:|
-| Mức độ hoàn thành công việc | 95% |
-| Mức độ đáp ứng deadline | 100% |
-| Điểm tổng hợp | **96,5%** |
-| Xếp loại | **Tốt** |
+| Tiêu chí                    |   Kết quả |
+| --------------------------- | --------: |
+| Mức độ hoàn thành công việc |       95% |
+| Mức độ đáp ứng deadline     |      100% |
+| Điểm tổng hợp               | **96,5%** |
+| Xếp loại                    |   **Tốt** |
 
 **Nhận xét chung:** Hưng hoàn thành tốt phần phân tích yêu cầu chức năng và tạo được baseline để nhóm phát triển. Tuần tiếp theo cần tiếp tục duy trì truy vết giữa yêu cầu, mã nguồn và kiểm thử.
 
@@ -204,12 +206,12 @@ Em đánh giá dựa trên sản phẩm được merge, mức độ phù hợp v
 
 #### 4.4. Kết quả đánh giá tuần 2
 
-| Tiêu chí | Kết quả |
-|---|---:|
-| Mức độ hoàn thành công việc | 90% |
-| Mức độ đáp ứng deadline | 100% |
-| Điểm tổng hợp | **93%** |
-| Xếp loại | **Tốt** |
+| Tiêu chí                    | Kết quả |
+| --------------------------- | ------: |
+| Mức độ hoàn thành công việc |     90% |
+| Mức độ đáp ứng deadline     |    100% |
+| Điểm tổng hợp               | **93%** |
+| Xếp loại                    | **Tốt** |
 
 **Nhận xét chung:** Em ghi nhận đóng góp của Sơn trong tuần 2 vì đã hoàn thành tài liệu AI và sản phẩm cuối cùng được merge. Tuy nhiên, Sơn cần chứng minh năng lực triển khai thực tế ở giai đoạn xây dựng baseline, dữ liệu và kiểm thử AI.
 
@@ -245,12 +247,12 @@ Việc Sơn hoàn thành KAN-26 trong tuần 2 được ghi nhận riêng, nhưn
 
 #### 5.4. Kết quả đánh giá tuần 2
 
-| Tiêu chí | Kết quả |
-|---|---:|
-| Mức độ hoàn thành công việc | 95% |
-| Mức độ đáp ứng deadline | 100% |
-| Điểm tổng hợp | **96,5%** |
-| Xếp loại | **Tốt** |
+| Tiêu chí                    |   Kết quả |
+| --------------------------- | --------: |
+| Mức độ hoàn thành công việc |       95% |
+| Mức độ đáp ứng deadline     |      100% |
+| Điểm tổng hợp               | **96,5%** |
+| Xếp loại                    |   **Tốt** |
 
 **Nhận xét chung:** Chương hoàn thành tốt nhiệm vụ được giao trong dự án Documents tuần 2. Tài liệu bảo mật và tiêu chí chấp nhận đã được merge và có thể sử dụng để xây dựng phân quyền, test case trong giai đoạn tiếp theo.
 
@@ -269,13 +271,13 @@ Chương phải bổ sung các nội dung cốt lõi và cung cấp kết quả 
 
 ## VI. Tổng hợp đánh giá tuần 2
 
-| STT | Thành viên | Công việc (70%) | Deadline (30%) | Tổng hợp | Xếp loại | Tồn đọng tuần 1 |
-|---:|---|---:|---:|---:|---|---|
-| 1 | Trương Anh Tuấn | 100% | 100% | **100%** | Tốt | Không |
-| 2 | Nhật | 95% | 100% | **96,5%** | Tốt | Đã hoàn thành |
-| 3 | Dương Vĩnh Hưng | 95% | 100% | **96,5%** | Tốt | Đã hoàn thành |
-| 4 | Nguyễn Trọng Sơn | 90% | 100% | **93%** | Tốt trong Week 2 | Chưa được nghiệm thu |
-| 5 | Võ Nguyễn Anh Chương | 95% | 100% | **96,5%** | Tốt trong Week 2 | Chưa hoàn thành |
+| STT | Thành viên           | Công việc (70%) | Deadline (30%) |  Tổng hợp | Xếp loại         | Tồn đọng tuần 1      |
+| --: | -------------------- | --------------: | -------------: | --------: | ---------------- | -------------------- |
+|   1 | Trương Anh Tuấn      |            100% |           100% |  **100%** | Tốt              | Không                |
+|   2 | Nhật                 |             95% |           100% | **96,5%** | Tốt              | Đã hoàn thành        |
+|   3 | Dương Vĩnh Hưng      |             95% |           100% | **96,5%** | Tốt              | Đã hoàn thành        |
+|   4 | Nguyễn Trọng Sơn     |             90% |           100% |   **93%** | Tốt trong Week 2 | Chưa được nghiệm thu |
+|   5 | Võ Nguyễn Anh Chương |             95% |           100% | **96,5%** | Tốt trong Week 2 | Chưa hoàn thành      |
 
 Điểm tuần 2 phản ánh phần đóng góp vào dự án Documents, không thay thế kết quả đánh giá bài cá nhân tuần 1. Vì vậy, Sơn và Chương được ghi nhận phần việc tuần 2 nhưng vẫn phải xử lý các tồn đọng cá nhân riêng.
 
@@ -285,9 +287,10 @@ Chương phải bổ sung các nội dung cốt lõi và cung cấp kết quả 
 
 - Chưa có add-on `erp_documents_student` có thể cài đặt trên Odoo 19 Community.
 - Chưa chốt đầy đủ model, field, state, relation và XML ID.
-- Chưa triển khai PFR-01, PFR-02, PFR-04 và PFR-06 bằng mã nguồn.
+- Chưa triển khai bảy chức năng PFR-01 đến PFR-07 bằng mã nguồn; increment đầu tiên ưu tiên PFR-01, PFR-02, PFR-04 và PFR-06.
 - Chưa có ACL, Record Rule và kiểm thử phân quyền thực tế.
 - Chưa có bộ dữ liệu AI, baseline, checkpoint và kết quả đánh giá.
+- Chưa hoàn thành G0 cho DOC-AI-02: ba schema metadata, dữ liệu và nhãn field/value/span, baseline, ablation, metric và tài nguyên huấn luyện vẫn chưa được chốt.
 - Chưa có automated test, kiểm thử tích hợp hoặc quy trình CI.
 - Một số chính sách chi tiết về retention, kế thừa quyền, hiệu năng và metadata vẫn chưa được chốt.
 
@@ -300,7 +303,8 @@ Chương phải bổ sung các nội dung cốt lõi và cung cấp kết quả 
 
 - Nhóm có thể nhầm việc hoàn thành tài liệu với hoàn thành sản phẩm phần mềm.
 - Nếu chưa chốt model và quyền truy cập trước khi code, các nhánh chức năng dễ xung đột.
-- PFR-06 có nguy cơ chỉ dừng ở mô tả AI nếu không sớm xây dựng dữ liệu và baseline đo được.
+- DOC-AI-01 và DOC-AI-02 có nguy cơ chỉ dừng ở mô tả nếu nhóm không sớm đánh giá tính khả thi dữ liệu, khóa protocol và xây dựng baseline đo được.
+- Mức sàn dữ liệu 2.000 tài liệu cho DOC-AI-01 và 500 tài liệu cho DOC-AI-02 có thể vượt khả năng hiện tại; nếu chưa đủ dữ liệu hợp pháp, nhóm phải ghi nhận chưa đủ điều kiện huấn luyện tại G0, không dùng dữ liệu test tự sinh để tuyên bố đạt.
 - Tồn đọng tuần 1 của Sơn và Chương có thể kéo dài và ảnh hưởng khả năng thực hiện nhiệm vụ kỹ thuật ở giai đoạn sau.
 - Việc tạo nhiều Pull Request thay thế nhau làm phân tán lịch sử review và khó truy vết.
 
@@ -310,23 +314,23 @@ Chương phải bổ sung các nội dung cốt lõi và cung cấp kết quả 
 
 Nhóm thực hiện theo thứ tự sau để tránh code trước khi thống nhất thiết kế:
 
-1. Chốt kiến trúc add-on, model, field, state, relation, XML ID và Definition of Done.
-2. Khởi tạo add-on `erp_documents_student` có thể cài đặt trên database sạch.
-3. Triển khai PFR-01 và PFR-02 làm nền dữ liệu tài liệu.
-4. Triển khai PFR-04 trên model thực tế bằng ACL và Record Rule.
-5. Xây dựng dữ liệu mẫu và baseline PFR-06; chỉ đề xuất, không tự động áp dụng kết quả.
-6. Viết automated test và kiểm thử tích hợp cho các chức năng MVP.
-7. Nghiệm thu theo DOC-AC và cập nhật ma trận truy vết.
+1. Đồng bộ tài liệu với phạm vi cuối cùng gồm PFR-01 đến PFR-07 và hai chức năng AI bắt buộc.
+2. Hoàn thành G0: chốt edition, model, field, state, relation, XML ID, storage, version, retention, quyền, queue và Definition of Done.
+3. Khởi tạo add-on `erp_documents_student` có thể cài đặt trên database sạch.
+4. Triển khai increment đầu tiên gồm PFR-01, PFR-02, PFR-04 và PFR-06.
+5. Hoàn thành thiết kế G0 cho PFR-03, PFR-05 và PFR-07 để các increment tiếp theo không phải thay đổi kiến trúc nền.
+6. Viết automated test cho model, constraint, quyền, phiên bản, idempotency và các luồng AI.
+7. Nghiệm thu theo DOC-AC, cập nhật ma trận truy vết và giữ bằng chứng chạy từ checkout sạch.
 
 ### 8.2. Phân công dự kiến
 
-| Thành viên | Nhiệm vụ chính | Kết quả bắt buộc |
-|---|---|---|
-| Trương Anh Tuấn | Kiến trúc, module skeleton, tích hợp, review và release | Add-on cài được; cấu trúc nhánh và tiêu chuẩn merge rõ ràng |
-| Nhật | Tích hợp `ir.attachment`, kiểm tra native API và PFR-02 | Upload/đọc tài liệu hoạt động trên Odoo 19 Community |
-| Dương Vĩnh Hưng | Mô hình thư mục PFR-01, business rule và cập nhật truy vết | Model/view thư mục và test chức năng |
-| Võ Nguyễn Anh Chương | ACL, Record Rule, PFR-04 và test tiêu chí chấp nhận | Ma trận quyền được kiểm chứng bằng automated test |
-| Nguyễn Trọng Sơn | Dữ liệu mẫu, baseline PFR-06 và bước xác nhận người dùng | Baseline chạy được, có metric và không tự động áp dụng kết quả |
+| Thành viên           | Nhiệm vụ chính                                                                   | Kết quả bắt buộc                                                               |
+| -------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| Trương Anh Tuấn      | Chốt G0, kiến trúc, module skeleton, tích hợp, review và release                 | Thiết kế được duyệt; add-on cài được; phạm vi bảy chức năng được truy vết      |
+| Nhật                 | Tích hợp `ir.attachment`, kiểm tra native API, PFR-02 và thiết kế nền cho PFR-03 | Upload/đọc tài liệu hoạt động; phương án phiên bản bất biến được chốt          |
+| Dương Vĩnh Hưng      | Mô hình thư mục PFR-01, business rule và thiết kế vòng đời PFR-05                | Model/view thư mục, chặn cycle và phương án archive/retention có test          |
+| Võ Nguyễn Anh Chương | ACL, Record Rule, PFR-04 và tiêu chí bảo mật cho cả bảy luồng                    | Ma trận quyền được kiểm chứng bằng ordinary-user automated test                |
+| Nguyễn Trọng Sơn     | G0 dữ liệu cho DOC-AI-01 và DOC-AI-02; baseline DOC-AI-01; schema DOC-AI-02      | Data feasibility, protocol, baseline có metric và tối thiểu ba schema metadata |
 
 ### 8.3. Yêu cầu quản lý
 
@@ -340,8 +344,8 @@ Nhóm thực hiện theo thứ tự sau để tránh code trước khi thống n
 
 ## IX. Kết luận
 
-Nhóm đã hoàn thành 100% kế hoạch phân tích và khởi tạo của tuần 2. Năm nhiệm vụ KAN-23 đến KAN-27 đều có sản phẩm và Pull Request được merge. Baseline hiện đã xác định rõ nền tảng native, phạm vi MVP, chức năng AI, yêu cầu bảo mật và tiêu chí chấp nhận.
+Nhóm đã hoàn thành 100% kế hoạch phân tích và khởi tạo của tuần 2. Năm nhiệm vụ KAN-23 đến KAN-27 đều có sản phẩm và Pull Request được merge. Sau khi đối chiếu đầy đủ bộ yêu cầu giảng viên, nhóm xác nhận phạm vi cuối cùng gồm PFR-01 đến PFR-07; PFR-06 / DOC-AI-01 được ưu tiên triển khai trước và PFR-07 / DOC-AI-02 được triển khai ở increment tiếp theo nhưng vẫn là yêu cầu bắt buộc.
 
-Tuy nhiên, tiến độ toàn dự án mới ở mức 35% vì nhóm chưa xây dựng add-on có thể cài đặt và chưa triển khai, kiểm thử bốn chức năng MVP. Tuần tiếp theo phải chuyển trọng tâm từ tài liệu sang mã nguồn chạy được, automated test và kết quả có thể nghiệm thu.
+Tuy nhiên, tiến độ toàn dự án mới ở mức 35% vì nhóm chưa xây dựng add-on có thể cài đặt, chưa hoàn thành G0 kỹ thuật và chưa triển khai hoặc kiểm thử bảy chức năng bắt buộc. Tuần tiếp theo phải ưu tiên khóa thiết kế nền, tạo mã nguồn chạy được và chuẩn bị dữ liệu có thể kiểm chứng cho cả hai chức năng AI.
 
 Đối với tồn đọng tuần 1, đánh giá bài cá nhân của Sơn vẫn giữ nguyên và chưa được nghiệm thu. Bài cá nhân Chương mới nộp lại cũng chưa đạt yêu cầu do thiếu workflow nâng cao, báo cáo kiểm thử và minh chứng thực tế. Hai tồn đọng này được theo dõi riêng và không làm mất phần đóng góp thực tế của Sơn, Chương trong dự án Documents tuần 2.
