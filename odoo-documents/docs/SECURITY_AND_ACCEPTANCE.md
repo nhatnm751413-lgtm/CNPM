@@ -29,19 +29,30 @@
 
 **Ký hiệu:** `✅` Được phép | `⚠️` Có điều kiện (theo phạm vi sở hữu/ACL/phê duyệt) | `❌` Từ chối
 
-| Hành động / Quyền                                         | Quản lý thư mục / Chủ tài liệu |         Người đóng góp         |           Người đọc           |    Người có quyền lưu giữ    |
-| --------------------------------------------------------- | :----------------------------: | :----------------------------: | :---------------------------: | :--------------------------: |
-| Tìm kiếm & xem danh sách (theo ACL)                       |               ✅               |               ✅               |              ✅               |              ✅              |
-| Xem bản xem trước (Markdown)                              |               ✅               |               ✅               |              ✅               |              ✅              |
-| Tải xuống file gốc                                        |               ✅               |               ✅               | ⚠️ _(khi được cấp quyền tải)_ |   ⚠️ _(phục vụ đối soát)_    |
-| Tạo / đổi tên / di chuyển thư mục                         |               ✅               |               ❌               |              ❌               |              ❌              |
-| Tải lên tài liệu mới                                      |               ✅               |               ✅               |              ❌               |              ❌              |
-| Cập nhật phiên bản mới                                    |               ✅               | ⚠️ _(trong phạm vi được giao)_ |              ❌               |              ❌              |
-| Chia sẻ / cấp & thu hồi quyền                             |               ✅               |               ❌               |              ❌               |              ❌              |
-| Lưu trữ (Archive) / Đưa vào thùng rác                     |               ✅               |               ❌               |              ❌               |              ✅              |
-| Khôi phục từ thùng rác                                    |       ⚠️ _(khi còn hạn)_       |               ❌               |              ❌               |              ✅              |
-| Xóa vĩnh viễn (Purge)                                     |       ❌ _(chỉ đề nghị)_       |               ❌               |              ❌               | ⚠️ _(khi hết ràng buộc lưu)_ |
-| Gọi & duyệt gợi ý AI — `PFR-06 / DOC-FR-06` (`DOC-AI-01`) |               ✅               |  ⚠️ _(chỉ trong phạm vi ghi)_  |              ❌               |              ❌              |
+| Hành động / Quyền                              |            Quản lý thư mục / Chủ tài liệu             |                    Người đóng góp                     |           Người đọc           |    Người có quyền lưu giữ    |
+| ---------------------------------------------- | :---------------------------------------------------: | :---------------------------------------------------: | :---------------------------: | :--------------------------: |
+| Tìm kiếm & xem danh sách (theo ACL)            |                          ✅                           |                          ✅                           |              ✅               |              ✅              |
+| Xem bản xem trước (Markdown)                   |                          ✅                           |                          ✅                           |              ✅               |              ✅              |
+| Tải xuống file gốc                             |                          ✅                           |                          ✅                           | ⚠️ _(khi được cấp quyền tải)_ |   ⚠️ _(phục vụ đối soát)_    |
+| Tạo / đổi tên / di chuyển thư mục              |                          ✅                           |                          ❌                           |              ❌               |              ❌              |
+| Tải lên tài liệu mới                           |                          ✅                           |                          ✅                           |              ❌               |              ❌              |
+| Cập nhật phiên bản mới                         |                          ✅                           |            ⚠️ _(trong phạm vi được giao)_             |              ❌               |              ❌              |
+| Chia sẻ / cấp & thu hồi quyền                  |                          ✅                           |                          ❌                           |              ❌               |              ❌              |
+| Lưu trữ (Archive) / Đưa vào thùng rác          |                          ✅                           |                          ❌                           |              ❌               |              ✅              |
+| Khôi phục từ thùng rác                         |                  ⚠️ _(khi còn hạn)_                   |                          ❌                           |              ❌               |              ✅              |
+| Xóa vĩnh viễn (Purge)                          |                  ❌ _(chỉ đề nghị)_                   |                          ❌                           |              ❌               | ⚠️ _(khi hết ràng buộc lưu)_ |
+| Yêu cầu AI — DOC-AI-01 và DOC-AI-02            |            ⚠️ Trong phạm vi được cấp quyền            |                 ⚠️ Trong phạm vi ghi                  |              ❌               |              ❌              |
+| Kiểm duyệt kết quả AI — DOC-AI-01 và DOC-AI-02 | ⚠️ Khi có quyền Reviewer và quyền nghiệp vụ tương ứng | ⚠️ Khi có quyền Reviewer và quyền nghiệp vụ tương ứng |              ❌               |              ❌              |
+
+**Quy định bổ sung về quyền AI:**
+
+- Quyền yêu cầu AI và quyền kiểm duyệt AI là hai quyền độc lập.
+- Reviewer là một nhóm quyền riêng, có thể được cấp kết hợp với vai trò nghiệp vụ phù hợp.
+- Quyền Reviewer không mặc nhiên cấp quyền truy cập tất cả tài liệu.
+- Việc áp dụng kết quả AI phải kiểm tra quyền Reviewer, quyền nghiệp vụ, phiên bản tài liệu và trạng thái hiện hành.
+- Retention Officer được tổ chức thành nhóm quyền riêng theo thiết kế G0.
+- Các quy định trên áp dụng cho cả DOC-AI-01 và DOC-AI-02.
+- Chi tiết kiến trúc phân quyền được xác định trong G0_TECHNICAL_DESIGN.md.
 
 **Nguyên tắc kiểm soát quyền bắt buộc:**
 
@@ -110,7 +121,7 @@
 | ------------- | ------------------------------------------- | :--------------------------------------------------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **DOC-AC-01** | `DOC-MF-01` — Cây thư mục & di chuyển       |                       **MVP**                        | (1) **Given** thư mục A có con B; **When** di chuyển A vào A hoặc B; **Then** hệ thống chặn. (2) Di chuyển vào đích ngoài quyền → **Bị từ chối**. (3) Đề xuất AI không tự đổi ACL.                                                                    |
 | **DOC-AC-02** | `DOC-MF-02` — Tải file & xử lý Markdown     |                       **MVP**                        | (1) Upload file mới → chỉ chuyển `Sẵn sàng` sau khi parse nền hoàn tất (không báo thành công chỉ vì tải xong). (2) File hỏng/scan ít chữ → báo lỗi/cảnh báo OCR rõ. (3) Markdown chứa `<script>`/HTML độc → bị sanitize, không thực thi.              |
-| **DOC-AC-03** | `DOC-MF-03` — Cập nhật & chọn phiên bản     |          **Should Have / Second iteration**          | (1) Trích dẫn về bản cũ vẫn truy xuất đúng nội dung/checksum lịch sử. (2) 2 upload đồng thời → tạo 2 số phiên bản không trùng. (3) Parse chậm của bản cũ không ghi đè bản hiện hành. (4) Bản mới lỗi → giữ nguyên bản hiện hành.                      |
+| **DOC-AC-03** | `DOC-MF-03` — Cập nhật & chọn phiên bản     | **Increment sau — Bắt buộc trong phạm vi cuối cùng** | (1) Trích dẫn về bản cũ vẫn truy xuất đúng nội dung/checksum lịch sử. (2) 2 upload đồng thời → tạo 2 số phiên bản không trùng. (3) Parse chậm của bản cũ không ghi đè bản hiện hành. (4) Bản mới lỗi → giữ nguyên bản hiện hành.                      |
 | **DOC-AC-04** | `DOC-MF-04` — Chia sẻ, tìm & đọc theo quyền |                       **MVP**                        | (1) Tìm kiếm, cây thư mục và AI không lộ tên/nội dung tài liệu ngoài quyền. (2) Đổi ID trên URL download không mở được file của chủ khác. (3) Thu hồi share → chặn ngay cả URL đã lưu, search và cache.                                               |
 | **DOC-AC-05** | `DOC-MF-05` — Lưu trữ, thu hồi và xử lý xóa | **Increment sau — Bắt buộc trong phạm vi cuối cùng** | (1) Tài liệu đang có ràng buộc lưu bị chặn xóa vĩnh viễn. (2) Xóa hoặc lưu trữ làm link nguồn hiển thị đúng trạng thái hết hiệu lực. (3) Thu hồi quyền làm RAG/AI ngừng sử dụng file, kể cả khi chỉ mục chưa dọn; retry job không được hồi sinh file. |
 
