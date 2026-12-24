@@ -52,12 +52,15 @@ Ngoài ra, thứ tự triển khai ban đầu đã được em chốt và đồn
 
 ### 3.2. Tỷ lệ hoàn thành
 
-| Phạm vi đánh giá                |    Tỷ lệ | Căn cứ                                                                                                             |
-| ------------------------------- | -------: | ------------------------------------------------------------------------------------------------------------------ |
-| Kế hoạch riêng của Week 2       | **100%** | 5/5 nhiệm vụ phân tích và khởi tạo đã có sản phẩm, Pull Request và được merge                                      |
-| Tiến độ toàn bộ dự án Documents |  **35%** | Đã hoàn thành baseline, phạm vi và tài liệu phân tích; chưa hoàn thành add-on, giao diện, AI, kiểm thử và tích hợp |
+| Hạng mục                               |             Tiến độ | Cơ sở đánh giá                                                             |
+| -------------------------------------- | ------------------: | -------------------------------------------------------------------------- |
+| Nhiệm vụ phân tích và khởi tạo ban đầu |          100% (5/5) | KAN-23 đến KAN-27 đã có sản phẩm và được tích hợp                          |
+| Tổng số nhiệm vụ tuần 2                |         87,5% (7/8) | KAN-23 đến KAN-28 và KAN-30 đã hoàn thành; KAN-29 đang nghiệm thu          |
+| Tiến độ toàn bộ dự án Documents        | Giai đoạn phân tích | Đã xác định phạm vi và yêu cầu; chưa hoàn thành G0, add-on, AI và kiểm thử |
 
-Tỷ lệ 100% chỉ phản ánh các đầu việc đã cam kết trong tuần 2. Nhóm chưa thể coi dự án đã gần hoàn thành vì phần lập trình, kiểm thử và nghiệm thu chức năng chưa được thực hiện.
+Tỷ lệ hoàn thành nhiệm vụ không đồng nghĩa với tỷ lệ hoàn thành
+sản phẩm phần mềm. Sau khi KAN-29 được nghiệm thu, toàn bộ 8/8
+nhiệm vụ tuần 2 sẽ được ghi nhận hoàn thành.
 
 ## IV. Phương pháp đánh giá thành viên
 
@@ -292,6 +295,7 @@ Chương phải bổ sung các nội dung cốt lõi và cung cấp kết quả 
 - Chưa có bộ dữ liệu AI, baseline, checkpoint và kết quả đánh giá.
 - Chưa hoàn thành G0 cho DOC-AI-02: ba schema metadata, dữ liệu và nhãn field/value/span, baseline, ablation, metric và tài nguyên huấn luyện vẫn chưa được chốt.
 - Chưa có automated test, kiểm thử tích hợp hoặc quy trình CI.
+- Chưa hoàn thành SRS, sơ đồ AI Context thể hiện End-User, Reviewer và Local AI Service, cùng các sơ đồ Use Case và Activity Diagram tương ứng với 7 Main Flow.
 - Một số chính sách chi tiết về retention, kế thừa quyền, hiệu năng và metadata vẫn chưa được chốt.
 
 ### 7.2. Tồn đọng từ tuần 1
@@ -312,40 +316,50 @@ Chương phải bổ sung các nội dung cốt lõi và cung cấp kết quả 
 
 ### 8.1. Thứ tự triển khai
 
-Nhóm thực hiện theo thứ tự sau để tránh code trước khi thống nhất thiết kế:
+Nhóm thực hiện theo thứ tự sau:
 
-1. Đồng bộ tài liệu với phạm vi cuối cùng gồm PFR-01 đến PFR-07 và hai chức năng AI bắt buộc.
-2. Hoàn thành G0: chốt edition, model, field, state, relation, XML ID, storage, version, retention, quyền, queue và Definition of Done.
-3. Khởi tạo add-on `erp_documents_student` có thể cài đặt trên database sạch.
-4. Triển khai increment đầu tiên gồm PFR-01, PFR-02, PFR-04 và PFR-06.
-5. Hoàn thành thiết kế G0 cho PFR-03, PFR-05 và PFR-07 để các increment tiếp theo không phải thay đổi kiến trúc nền.
-6. Viết automated test cho model, constraint, quyền, phiên bản, idempotency và các luồng AI.
-7. Nghiệm thu theo DOC-AC, cập nhật ma trận truy vết và giữ bằng chứng chạy từ checkout sạch.
+1. Hoàn thiện SRS, Software Project Vision, Scope, Limits và sơ đồ AI Context thể hiện End-User, Reviewer, Documents và Local AI Service.
+2. Đặc tả 7 Main Flow, xây dựng Use Case Diagram và Activity Diagram ở mức độ chi tiết phù hợp.
+3. Hoàn thành G0 cho toàn bộ phạm vi dự án: chốt edition, model, field, state, relation, XML ID, storage, version, retention, quyền truy cập, queue và Definition of Done.
+4. Đánh giá tính khả thi của dữ liệu, taxonomy, metadata schema, baseline, ablation và tiêu chí đánh giá cho cả DOC-AI-01 và DOC-AI-02.
+5. Khởi tạo add-on `erp_documents_student` và kiểm thử cài đặt trên database sạch.
+6. Xây dựng nền tảng quản lý phiên bản, input snapshot và kiểm soát quyền phục vụ Increment 1.
+7. Triển khai Increment 1 gồm PFR-01, PFR-02, PFR-04 và PFR-06 sau khi các điều kiện kỹ thuật tương ứng được đáp ứng.
+8. Viết automated test, cập nhật ma trận truy vết và lưu minh chứng kiểm thử thực tế.
 
 ### 8.2. Phân công dự kiến
 
-| Thành viên           | Nhiệm vụ chính                                                                   | Kết quả bắt buộc                                                               |
-| -------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| Trương Anh Tuấn      | Chốt G0, kiến trúc, module skeleton, tích hợp, review và release                 | Thiết kế được duyệt; add-on cài được; phạm vi bảy chức năng được truy vết      |
-| Nhật                 | Tích hợp `ir.attachment`, kiểm tra native API, PFR-02 và thiết kế nền cho PFR-03 | Upload/đọc tài liệu hoạt động; phương án phiên bản bất biến được chốt          |
-| Dương Vĩnh Hưng      | Mô hình thư mục PFR-01, business rule và thiết kế vòng đời PFR-05                | Model/view thư mục, chặn cycle và phương án archive/retention có test          |
-| Võ Nguyễn Anh Chương | ACL, Record Rule, PFR-04 và tiêu chí bảo mật cho cả bảy luồng                    | Ma trận quyền được kiểm chứng bằng ordinary-user automated test                |
-| Nguyễn Trọng Sơn     | G0 dữ liệu cho DOC-AI-01 và DOC-AI-02; baseline DOC-AI-01; schema DOC-AI-02      | Data feasibility, protocol, baseline có metric và tối thiểu ba schema metadata |
+| Thành viên           | Main Flow phụ trách  | Nhiệm vụ trọng tâm                                                                                    |
+| -------------------- | -------------------- | ----------------------------------------------------------------------------------------------------- |
+| Trương Anh Tuấn      | DOC-MF-03            | Hoàn thiện SRS, chốt G0, thiết kế kiến trúc, nền tảng phiên bản, module skeleton và tích hợp          |
+| Nhật                 | DOC-MF-02            | Tích hợp ir.attachment, upload, parser, Markdown preview và hỗ trợ nền tảng phiên bản                 |
+| Dương Vĩnh Hưng      | DOC-MF-01            | Thiết kế cây thư mục, model, view, business rule và kiểm tra vòng lặp                                 |
+| Võ Nguyễn Anh Chương | DOC-MF-04, DOC-MF-05 | ACL, Record Rule, chia sẻ, tìm kiếm, thu hồi quyền và thiết kế vòng đời tài liệu                      |
+| Nguyễn Trọng Sơn     | DOC-MF-06, DOC-MF-07 | Đánh giá tính khả thi dữ liệu, taxonomy, metadata schema, experiment protocol và chuẩn bị baseline AI |
+
+Mỗi thành viên phải hiểu rõ Main Flow mình phụ trách, bao gồm actor, điều kiện đầu vào, luồng chính, luồng ngoại lệ và kết quả đầu ra.
+
+Việc triển khai chức năng hoàn chỉnh ở Increment 2 không loại trừ trách nhiệm thiết kế nền và chuẩn bị các thành phần phụ thuộc ngay từ Increment 1.
 
 ### 8.3. Yêu cầu quản lý
 
 - Mỗi task phải có mô tả, đầu vào, đầu ra, Acceptance Criteria và dependency rõ ràng trên Jira.
-- Mỗi chức năng dùng branch riêng từ `main` mới nhất.
+- Mỗi chức năng sử dụng branch riêng từ main mới nhất.
 - Commit và Pull Request phải chứa mã Jira.
 - Thành viên tự kiểm tra trước khi chuyển task sang In Review.
-- Không tự merge; trưởng nhóm merge sau khi kiểm tra.
-- Không tạo nhiều Pull Request thay thế cho cùng một lỗi nhỏ; tiếp tục cập nhật đúng branch và PR đang review.
-- Tồn đọng bài cá nhân của Sơn và Chương được xử lý trên task riêng, không trộn vào mã nguồn dự án Documents.
+- Chỉ nhóm trưởng thực hiện merge sau khi review.
+- Không tạo nhiều Pull Request thay thế cho cùng một lỗi nhỏ.
+- Chỉ triển khai mã nguồn và huấn luyện AI khi các điều kiện G0 tương ứng được đáp ứng.
+- Tồn đọng bài cá nhân tuần 1 được xử lý trên task riêng, không trộn vào mã nguồn dự án Documents.
 
 ## IX. Kết luận
 
-Nhóm đã hoàn thành 100% kế hoạch phân tích và khởi tạo của tuần 2. Năm nhiệm vụ KAN-23 đến KAN-27 đều có sản phẩm và Pull Request được merge. Sau khi đối chiếu đầy đủ bộ yêu cầu giảng viên, nhóm xác nhận phạm vi cuối cùng gồm PFR-01 đến PFR-07; PFR-06 / DOC-AI-01 được ưu tiên triển khai trước và PFR-07 / DOC-AI-02 được triển khai ở increment tiếp theo nhưng vẫn là yêu cầu bắt buộc.
+Nhóm đã hoàn thành các nhiệm vụ phân tích và khởi tạo ban đầu của tuần 2. Các nhiệm vụ KAN-23 đến KAN-28 và KAN-30 đã có sản phẩm và được tích hợp vào nhánh main trên GitHub. KAN-29 đang thực hiện bước rà soát và hoàn thiện báo cáo cuối cùng.
 
-Tuy nhiên, tiến độ toàn dự án mới ở mức 35% vì nhóm chưa xây dựng add-on có thể cài đặt, chưa hoàn thành G0 kỹ thuật và chưa triển khai hoặc kiểm thử bảy chức năng bắt buộc. Tuần tiếp theo phải ưu tiên khóa thiết kế nền, tạo mã nguồn chạy được và chuẩn bị dữ liệu có thể kiểm chứng cho cả hai chức năng AI.
+Thông qua KAN-30 và KAN-28, nhóm đã đồng bộ yêu cầu, xác định phạm vi cuối cùng gồm đầy đủ 7 chức năng bắt buộc, 7 Main Flow và cả hai chức năng AI DOC-AI-01, DOC-AI-02.
 
-Đối với tồn đọng tuần 1, đánh giá bài cá nhân của Sơn vẫn giữ nguyên và chưa được nghiệm thu. Bài cá nhân Chương mới nộp lại cũng chưa đạt yêu cầu do thiếu workflow nâng cao, báo cáo kiểm thử và minh chứng thực tế. Hai tồn đọng này được theo dõi riêng và không làm mất phần đóng góp thực tế của Sơn, Chương trong dự án Documents tuần 2.
+Hai tài liệu PROJECT_SCOPE.md và FUNCTION_CATALOG.md đã được tích hợp thông qua Pull Request #22, làm cơ sở cho việc xây dựng SRS, thiết kế G0 và triển khai mã nguồn.
+
+Dự án hiện đã hoàn thành các đầu ra chính của giai đoạn phân tích phạm vi nhưng chưa hoàn thành thiết kế kỹ thuật G0, add-on, mô hình AI và kiểm thử chức năng. Tuần tiếp theo cần ưu tiên hoàn thiện thiết kế nền, đánh giá tính khả thi dữ liệu AI và xây dựng add-on có thể cài đặt trên Odoo 19 Community.
+
+Đối với tồn đọng tuần 1, bài cá nhân của Sơn vẫn chưa được nghiệm thu do chưa chứng minh đầy đủ quá trình thực hiện độc lập và có mức độ tương đồng mã nguồn cần được làm rõ. Bài cá nhân của Chương đã nộp lại nhưng còn thiếu workflow nâng cao, báo cáo kiểm thử và minh chứng thực tế. Hai tồn đọng này tiếp tục được theo dõi riêng, không phủ nhận những đóng góp thực tế của các thành viên trong dự án Documents tuần 2.
