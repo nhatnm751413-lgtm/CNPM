@@ -1,4 +1,3 @@
-
 # MF01 – Folder Management Design Validation
 
 - **Project:** Odoo Documents
@@ -93,6 +92,49 @@ The technical design specifies the following business rules:
 7. Folder paths must be derived from stable folder identifiers.
 
 These are proposed design requirements, not evidence that the model has already been implemented or tested.
+
+### 3.5. Proposed Odoo ORM Configuration
+
+The proposed `erp.document.folder` model should use Odoo's hierarchical ORM support.
+
+| Configuration | Proposed value | Purpose |
+|---|---|---|
+| `_parent_name` | `parent_id` | Identifies the parent relationship field |
+| `_parent_store` | `True` | Enables optimized hierarchical storage |
+| `parent_path` | `fields.Char(index=True)` | Stores the indexed hierarchical path |
+| `parent_id` | `fields.Many2one('erp.document.folder', ondelete='restrict', check_company=True)` | References the parent folder |
+| `child_ids` | `fields.One2many('erp.document.folder', 'parent_id')` | Represents child folders |
+| `company_id` | `fields.Many2one('res.company', index=True)` | Defines the company boundary |
+| `_check_company_auto` | `True` | Enables automatic company consistency checks on relevant relational fields |
+
+**Inverse field relationship:**
+
+- `parent_id` is the inverse Many2one field.
+- `child_ids` is the corresponding One2many field.
+- Both fields must reference the same model and relationship.
+
+**Parent path behavior:**
+
+When `_parent_store` is enabled, Odoo maintains `parent_path` based on the parent relationship. The field must be indexed.
+
+The application should not manually construct or update `parent_path`.
+
+**Company consistency:**
+
+- Parent and child folders must satisfy the approved company-boundary policy.
+- `check_company=True` should be applied to relevant relational fields.
+- `_check_company_auto=True` enables automatic consistency checks during create and write operations.
+- The final policy must clarify whether shared folders without a company are permitted.
+
+**Folder deletion policy:**
+
+1. Prevent permanent deletion of folders containing child folders.
+2. Prevent permanent deletion of folders containing documents.
+3. Use restrictive deletion behavior for parent-folder relationships.
+4. Prefer archiving (`active=False`) when a folder is no longer needed.
+5. Archiving must not automatically delete documents or child folders.
+
+These configurations represent a proposed design and require validation against Odoo 19.0 before implementation.
 
 ## 4. Folder Tree Structure
 
@@ -267,6 +309,56 @@ Cycle prevention must not depend only on frontend restrictions.
 
 The final ORM implementation and concurrency handling require technical validation.
 
+### 7.3. Concurrent Folder Movement and Cycle Prevention
+
+A simple parent-child validation is not sufficient when multiple transactions attempt to move folders concurrently.
+
+**Example scenario:**
+
+Initial hierarchy:
+
+- Folder A and Folder B are separate folders.
+
+Two transactions execute concurrently:
+
+- Transaction T1 attempts to move Folder A into Folder B.
+- Transaction T2 attempts to move Folder B into Folder A.
+
+If both transactions validate against outdated hierarchy information, a circular relationship may be created.
+
+**Proposed protection strategy:**
+
+1. Acquire a transaction-level lock before validating a folder movement.
+2. Use a consistent locking mechanism for folder movements within the same company.
+3. Re-read the current folder hierarchy after acquiring the lock.
+4. Validate that the destination is neither the source folder nor one of its descendants.
+5. Validate company consistency and source/destination permissions.
+6. Update the parent relationship only after all validations succeed.
+7. Keep the parent relationship update and associated hierarchy changes within the same database transaction.
+8. Release the transaction-level lock automatically when the transaction commits or rolls back.
+
+**Expected behavior for concurrent A-to-B and B-to-A movements:**
+
+- The first transaction acquires the lock and performs its validation.
+- If valid, it updates the folder relationship and commits.
+- The second transaction waits until the first transaction finishes.
+- After acquiring the lock, the second transaction re-reads the updated hierarchy.
+- The second transaction detects that its proposed movement would create a circular relationship and rejects the operation.
+- The original valid hierarchy remains intact.
+
+**Failure handling:**
+
+- Reject the invalid movement.
+- Roll back the failed transaction.
+- Preserve the last valid folder hierarchy.
+- Return an appropriate validation error.
+
+**Technical validation required:**
+
+The exact locking mechanism, transaction isolation behavior and ORM cache handling must be verified against Odoo 19.0 and PostgreSQL.
+
+This is a proposed concurrency-control design, not an implemented feature.
+
 ## 8. Permission Validation
 
 ### 8.1. Proposed role matrix
@@ -327,7 +419,9 @@ Coordination with Sơn should confirm:
 
 ## 10. Test Cases Based on DOC-AC-01
 
-| Test ID | Scenario | Expected result | Related requirement |
+## 10. Test Cases
+
+| Test ID | Scenario | Expected Result | Related Requirement |
 |---|---|---|---|
 | TC-01 | Move folder A into itself | Operation is blocked | DOC-AC-01 |
 | TC-02 | Move folder A into descendant B | Operation is blocked | DOC-AC-01 |
@@ -339,6 +433,13 @@ Coordination with Sơn should confirm:
 | TC-08 | Move folder where sensitive permissions would change | Authorized confirmation and operation history are required | Permission policy |
 | TC-09 | Rename folder without folder-management permission | Operation is rejected | Permission matrix |
 | TC-10 | Move document to an unauthorized destination | Operation is rejected and original folder is preserved | DOC-FR-01 |
+| TC-11 | Create a folder under a valid parent | Folder is created successfully | Folder creation |
+| TC-12 | Rename an existing folder with a valid name | Name is updated; folder identity and children remain unchanged | Folder renaming |
+| TC-13 | Move a folder to a valid destination | Parent relationship and hierarchy are updated successfully | Folder movement |
+| TC-14 | Move a document to an authorized destination | Document's folder is updated successfully | Document movement |
+| TC-15 | Two transactions concurrently move A into B and B into A | One operation is rejected after revalidation; hierarchy remains acyclic | DOC-AC-01 |
+| TC-16 | Delete a folder containing child folders or documents | Deletion is rejected | Folder deletion policy |
+| TC-17 | Archive a folder | Folder becomes inactive without deleting its contents | Folder archival |
 
 These test cases define expected behavior. They do not represent completed test execution.
 
@@ -358,7 +459,8 @@ Actual execution results and evidence must be added only after implementation an
 | UV-08 | Actual cycle-prevention tests | Not executed | Verify after implementation |
 | UV-09 | Actual cross-company validation tests | Not executed | Verify after implementation |
 | UV-10 | Concurrent movement behavior | Not verified | Determine transaction and concurrency strategy |
-
+| UV-11 | Folder movement transaction locking | Proposed | Validate locking strategy on Odoo 19 and PostgreSQL |
+| UV-12 | Folder deletion restrictions | Proposed | Validate ORM deletion behavior and document relationships |
 ### 11.1. Pending decisions
 
 Two relevant pending decisions are explicitly recorded in `FUNCTIONAL_REQUIREMENTS.md`:
