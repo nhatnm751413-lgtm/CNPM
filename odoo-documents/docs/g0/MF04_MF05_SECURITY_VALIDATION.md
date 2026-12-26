@@ -56,7 +56,7 @@
 | --- | :---: | :---: | :---: | :---: | :---: | :---: |
 | Tìm kiếm & xem danh sách (theo ACL) | ✅ Scoped | ✅ Scoped | ✅ Scoped | ✅ Scoped | ✅ Scoped | ❌ *(trừ khi có grant)* |
 | Xem bản xem trước (Markdown preview) | ✅ Scoped | ✅ Scoped | ✅ Scoped | ✅ Scoped | ✅ Scoped | ❌ *(trừ khi có grant)* |
-| Tải xuống tệp gốc (`ir.attachment`) | ⚠️ *(phải có `can_download=True`)* | ⚠️ *(trong phạm vi ghi/`can_download`)* | ⚠️ *(trong phạm vi quản lý/`can_download`)* | ❌ *(không tự cấp từ quyền review)* | ⚠️ *(khi đối soát lifecycle)* | ❌ *(trừ khi có grant)* |
+| Tải xuống tệp gốc (`ir.attachment`) | ⚠️ *(phải có `can_download=True`)* | ✅ Scoped *(trong phạm vi quyền hợp lệ theo G0)* | ✅ Scoped *(trong phạm vi quyền hợp lệ theo G0)* | ❌ *(không mặc nhiên từ quyền review; chỉ tải khi được cấp thêm quyền phù hợp)* | ⚠️ *(chỉ trong phạm vi nghiệp vụ retention được phép)* | ❌ *(trừ khi có grant)* |
 | Tạo / đổi tên / di chuyển thư mục | ❌ | ❌ | ✅ Scoped *(check nguồn + đích)* | ❌ | ❌ | ❌ |
 | Tải lên tài liệu mới | ❌ | ✅ Scoped | ✅ Scoped | ❌ | ❌ | ❌ |
 | Tạo phiên bản mới (`erp.document.version`) | ❌ | ✅ Scoped | ✅ Scoped | ❌ | ❌ | ❌ |
@@ -69,6 +69,8 @@
 | Khôi phục (`trashed`/`archived` → `active`) | ❌ | ❌ | ⚠️ *(trong hạn & còn quyền)* | ❌ | ✅ Scoped | ❌ |
 | Xóa vĩnh viễn (Permanent purge) | ❌ | ❌ | ❌ *(chỉ đề nghị)* | ❌ | ⚠️ *(hết hạn, không hold, không ràng buộc)* | ❌ |
 | Xem audit log hệ thống / cấu hình `ir.cron` | ❌ | ❌ | ❌ | ❌ | ⚠️ *(audit lifecycle)* | ✅ |
+
+> **Chính sách tải xuống (đồng nhất mục 7.3 `G0_TECHNICAL_DESIGN.md`):** Mọi yêu cầu tải xuống đều phải kiểm tra `company_id`, phạm vi tài nguyên và trạng thái vòng đời. Không tự ý thay đổi chính sách tải xuống chung khi chưa thống nhất với nhóm trưởng.
 
 **Quy tắc giải quyết xung đột quyền (`erp.document.access`):**
 1. Mỗi bản ghi `erp.document.access` chỉ chọn đúng **1** phạm vi: `folder_id` **hoặc** `document_id` (unique theo `user_id` + scope).
@@ -110,6 +112,16 @@
 4. **Rủi ro Record Rule cần kiểm thử ở G0:**
    - Hiệu năng domain tìm kiếm theo `parent_path` khi cây thư mục sâu.
    - Khả năng lộ tên tài liệu thông qua `name_search`, bộ lọc nhóm (group by), export CSV/XLSX hoặc thông báo lỗi (`AccessError` không được in tên/metadata của tài liệu ngoài quyền).
+5. **Kiểm soát thao tác ghi trực tiếp qua ORM `write()` (chống bypass `action_*`):**
+   - Không chỉ kiểm tra quyền trong các nút bấm hoặc phương thức `action_*`; mọi model có quyền `write` phải ghi đè (override) phương thức `write()` (và `create()` khi cần) để chặn thay đổi trực tiếp qua RPC đối với các trường nhạy cảm:
+     - **`state`** (`erp.document`, `erp.document.access`, `erp.document.job`, `erp.document.ai.proposal`): Chỉ được chuyển trạng thái thông qua các method nghiệp vụ hợp lệ (`action_archive`, `action_trash`, `action_restore`, `action_revoke`, `action_apply_ai`...) kèm kiểm tra quyền, điều kiện chuyển trạng thái và `revision`.
+     - **`current_version_id`** (`erp.document`): Chỉ được cập nhật bởi luồng kích hoạt phiên bản nguyên tử sau khi parse thành công; chặn hoàn toàn người dùng tự ghi đè qua RPC.
+     - **`retention_hold`** (`erp.document`): Chỉ `group_document_retention_officer` (hoặc role được duyệt ở G0) mới được bật/tắt thông qua thao tác có ghi `erp.document.audit.log`.
+     - **`role`** và **`can_download`** (`erp.document.access`): Chỉ `Manager` có thẩm quyền trên tài nguyên đó mới được thay đổi, và không được cấp quyền vượt quá quyền hiệu lực mà mình đang nắm giữ.
+   - Mọi thao tác ghi trái phép qua RPC phải ném `AccessError` / `ValidationError` và giữ nguyên dữ liệu cũ.
+6. **Kiểm soát quyền trên các model con theo tài liệu gốc:**
+   - Các model con gồm **`erp.document.version`**, **`erp.document.metadata`**, **`erp.document.job`** và **`erp.document.ai.proposal`** không chỉ dựa vào ACL cấp model mà phải áp dụng **Record Rule và kiểm tra quyền trong `read()`/`create()`/`write()`/`unlink()`** dựa trên quyền hiệu lực, `company_id` và `state` của tài liệu gốc (`document_id`).
+   - Người dùng không có quyền trên tài liệu gốc sẽ bị chặn truy cập trực tiếp vào phiên bản, metadata, job hoặc đề xuất AI tương ứng qua RPC.
 
 ---
 
@@ -209,6 +221,9 @@ Theo `G0_TECHNICAL_DESIGN.md` mục 11.5:
 | **TC-04-08** | Quyền chia sẻ hết hạn (`expires_at`) | **Given** Grant có `expires_at` ở quá khứ; **When** User truy cập dù cron chưa chạy; **Then** vẫn **bị từ chối**. |
 | **TC-04-09** | Export dữ liệu theo phạm vi | **Given** User xuất CSV/XLSX danh sách tài liệu; **When** yêu cầu chứa ID ngoài quyền; **Then** server lọc bỏ hoặc từ chối, không rò rỉ dữ liệu. |
 | **TC-04-10** | Ghi nhận audit log khi chia sẻ/thu hồi | **Given** Manager cấp hoặc thu hồi quyền; **Then** sinh bản ghi `erp.document.audit.log` có `actor_id`, `before_value`, `after_value`, `event_time`; user thường không sửa/xóa được log. |
+| **TC-04-11** | Ghi trực tiếp trường nhạy cảm qua RPC | **Given** Contributor có quyền ghi tài liệu (`write`); **When** gọi trực tiếp ORM `write()` để đổi `state`, `current_version_id`, `retention_hold` hoặc `role`/`can_download` không qua `action_*`; **Then** server từ chối (`AccessError`/`ValidationError`), dữ liệu giữ nguyên. |
+| **TC-04-12** | Manager cấp quyền vượt thẩm quyền | **Given** Manager chỉ có quyền trong phạm vi hạn chế (ví dụ không có quyền quản trị/chia sẻ mức cao hơn hoặc `can_download=False`); **When** cố tạo/sửa `erp.document.access` cấp quyền vượt quá quyền hiện có của mình; **Then** hệ thống chặn thao tác. |
+| **TC-04-13** | Thu hồi grant trực tiếp nhưng còn grant kế thừa | **Given** User B có đồng thời grant kế thừa từ thư mục cha (đang `active`) và grant trực tiếp trên tài liệu; **When** Manager thu hồi grant trực tiếp (`revoked`); **Then** hệ thống vẫn tính đúng quyền hiệu lực còn lại từ thư mục cha (không chặn nhầm và cũng không giữ lại quyền riêng đã bị thu hồi). |
 
 ### 8.2. Nhóm kiểm thử `DOC-AC-05` (Lưu trữ, thu hồi quyền, vòng đời và xóa tài liệu)
 
@@ -222,6 +237,7 @@ Theo `G0_TECHNICAL_DESIGN.md` mục 11.5:
 | **TC-05-06** | Chặn apply AI sau khi thu hồi quyền/lưu trữ | **Given** Proposal `DOC-AI-01` hoặc `DOC-AI-02` đang `proposed`; **When** tài liệu bị thu hồi quyền hoặc `archived`/`trashed`; **Then** proposal chuyển `expired`, không thể apply. |
 | **TC-05-07** | Job AI đang chạy khi tài liệu bị vô hiệu hóa | **Given** Job AI ở trạng thái `running`; **When** tài liệu chuyển `trashed` và service AI trả kết quả trễ; **Then** worker từ chối lưu kết quả (`stale_snapshot`/`cancelled`), retry không làm hồi sinh dữ liệu. |
 | **TC-05-08** | Vô hiệu hóa dữ liệu khi dọn chỉ mục trễ | **Given** Tài liệu bị thu hồi/xóa nhưng job `cleanup` chưa chạy xong; **When** thực hiện truy vấn từ tìm kiếm/AI; **Then** lớp kiểm tra hồ sơ gốc vẫn chặn không lộ tên và nội dung. |
+| **TC-05-09** | Xóa vĩnh viễn hợp lệ khi đủ điều kiện | **Given** Chính sách retention đã được duyệt, tài liệu đang `trashed`, đã quá cửa sổ khôi phục, `now >= retention_until`, `retention_hold=False` và không còn ràng buộc nghiệp vụ; **When** Retention Officer thực hiện xóa vĩnh viễn; **Then** hệ thống thu hồi access, vô hiệu hóa job/proposal AI liên quan, xóa dữ liệu theo chính sách và lưu bản ghi đối soát tối thiểu trong `erp.document.audit.log`. |
 
 ---
 
