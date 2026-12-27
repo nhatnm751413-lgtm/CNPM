@@ -55,22 +55,40 @@ Chưa có bằng chứng riêng để khẳng định parser không ghi đè fil
 - Bộ mẫu `samples/` chưa đưa vào repo. Hash chỉ kiểm chứng được trên máy đã tạo ra chúng.
 - Bảo mật truy cập tệp gốc (ATT-01 đến ATT-05 trong MF04/MF05 mục 5) không thuộc phạm vi kiểm thử của MF02. Xem mục 6 để biết trạng thái.
 
-## 6. Trạng thái các hạng mục bảo mật
+## 6. Trạng thái các hạng mục bảo mật và vòng đời
 
-Nguồn: `odoo-documents/docs/g0/MF04_MF05_SECURITY_VALIDATION.md`. Trạng thái là tại thời điểm viết.
+Nguồn: `odoo-documents/docs/g0/MF04_MF05_SECURITY_VALIDATION.md`. Trạng thái ghi tại thời điểm viết, chưa phải kết quả triển khai.
+
+### 6.1. Truy cập tệp gốc (mục 5 của tài liệu)
 
 | Mã | Yêu cầu | Trạng thái |
 |---|---|---|
-| ATT-01 | IDOR qua `/web/content/<id>`: `res_model`, `res_id`, `public=False`, kiểm tra quyền khi tải | Chốt nguyên tắc; cần test thực tế |
-| ATT-02 | Tách Preview và Download; `can_download` chặn route native | Cần test thực tế |
-| ATT-03 | Cấm `access_token` và `public=True` cho tài liệu nội bộ; upload lỗi không để orphan | Chốt nguyên tắc; chưa kiểm chứng trên lab |
-| ATT-04 | Controller download kiểm tra `document.access` và `document.state` theo thời gian thực | Cần test thực tế |
-| ATT-05 | Sanitize HTML/script khi render Markdown; `Content-Disposition: attachment`, `nosniff` | Chốt nguyên tắc; chưa có ca kiểm thử |
-| Vòng đời (MF04/05 mục 6.1) | active → archived / trashed; Permanent Purge theo Retention | Chưa triển khai |
-| Thu hồi quyền (mục 6.2) | state `revoked`, ghi `audit_log` | Chưa triển khai |
-| Chặn `unlink` trực tiếp (mục 4.1) | Không cấp quyền `unlink` qua ACL cho version, document, audit log | Chưa triển khai |
-| Override `write()` (mục 4.2, quy tắc 5) | Khóa `state`, `current_version_id`, `retention_hold`, `role` | Chưa triển khai |
-| Khóa dòng `SELECT ... FOR UPDATE` | Kỹ thuật | Chưa kiểm thử trên Odoo 19 |
-| `check()`, `_to_http_stream()`, tham số `raw` | Kỹ thuật | Chưa kiểm chứng trên Odoo 19 |
+| ATT-01 | Chặn IDOR qua `/web/content/<id>` | Cần test thực tế (TC-04-03, KAN-35) |
+| ATT-02 | Tách Preview và Download; `can_download` chặn route native | Cần test thực tế (TC-04-04, KAN-35) |
+| ATT-03 | Cấm `access_token` và `public=True` cho tài liệu nội bộ; upload lỗi không để orphan | Đã chốt nguyên tắc; chưa kiểm chứng trên lab |
+| ATT-04 | Controller download kiểm tra trạng thái thời gian thực | Cần test thực tế (TC-04-05, KAN-35) |
+| ATT-05 | Sanitize HTML/script khi render Markdown; `Content-Disposition: attachment`, `nosniff` | Đã chốt nguyên tắc; chưa có ca kiểm thử |
 
-Ghi chú: mục 6.2, 6.3 và mục 9 của tài liệu bảo mật chưa được đọc đầy đủ. Cần bổ sung sau khi đọc.
+Tên method `check()`, `_to_http_stream()` và tham số `raw` của `ir.attachment` chưa được xác nhận trên Odoo 19.
+
+### 6.2. Vòng đời và thu hồi quyền (mục 6 của tài liệu)
+
+- Chuyển trạng thái (`active`, `archived`, `trashed`) do Manager hoặc Retention Officer thực hiện. Permanent Purge chỉ được thực hiện khi thỏa đủ sáu điều kiện của tài liệu.
+- Thu hồi quyền chia sẻ đặt `state = 'revoked'`, ghi `audit_log`, và có hiệu lực ngay với danh sách, preview, download, URL đã lưu, cache và AI.
+- Quyền có `expires_at` được kiểm tra tại thời điểm truy cập. Cron chỉ cập nhật `state = 'expired'`.
+- Lưu trữ và cơ chế thùng rác (`trashed_at`) đã chốt.
+- Cửa sổ khôi phục 30 ngày, `retention_hold`, bảng thời hạn theo loại tài liệu và code Permanent Purge **chờ duyệt G0**, chưa triển khai.
+
+### 6.3. Kiểm tra theo mã test (TC-05, mục 5 của tài liệu)
+
+Các ca TC-05-01 đến TC-05-09 mô tả vòng đời và xóa vĩnh viễn. Chưa có ca nào được chạy trong MF02. Ghi rõ trạng thái khi triển khai.
+
+### 6.4. Đầu việc mở liên quan đến KAN-35 (mục 9 của tài liệu)
+
+- Chạy thực tế TC-04-03, TC-04-04, TC-04-05 trên Odoo 19 Community (Docker) để chốt phương án khóa route native `/web/content`. **Chưa chốt.**
+- Các đầu việc khác của mục 9 thuộc KAN-34, KAN-36, KAN-38 và nhóm trưởng. Không thuộc phạm vi MF02.
+
+### 6.5. Ngoài phạm vi MF02
+
+- Bảo mật AI (DOC-AI-01, DOC-AI-02, mục 7 của tài liệu): thuộc giai đoạn sau.
+- Parser DOCX: chưa cài thư viện, nằm ngoài G0.
