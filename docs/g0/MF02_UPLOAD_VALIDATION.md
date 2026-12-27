@@ -39,8 +39,13 @@ Căn cứ: evidence/parse_results.txt. Upload và parse là hai trạng thái ri
 
 ## 4. Bảo toàn tệp gốc
 
-Bộ mẫu gồm 7 file tại `docs/g0/evidence/samples/` (chưa đưa vào repo). SHA-256 được ghi tại `hash_before.txt` (7 file) và kiểm tra lại tại `hash_recheck.txt` (7 file, đường dẫn tương đối). `hash_after.txt` thiếu `valid.pdf`; nguyên nhân chưa xác định, file này không dùng làm căn cứ.
+Bộ mẫu gồm 7 file tại `docs/g0/evidence/samples/` (chưa đưa vào repo). SHA-256 được ghi tại ba nơi:
+- `evidence/hash_host.txt` và `evidence/hash_container.txt`: hai lần tính trên máy host và trong container. Hai file giống nhau cho cả 7 file.
+- `evidence/hash_recheck.txt`: kiểm tra lại với đường dẫn tương đối, khớp với hai file trên.
 
+`evidence/hash_after.txt` chỉ có 6 file, thiếu `valid.pdf`. Nguyên nhân chưa xác định; file này không dùng làm căn cứ.
+
+Chưa có bằng chứng riêng để khẳng định parser không ghi đè file gốc. Cần kiểm tra bằng cách so sánh hash trước và sau khi chạy parser.
 Chưa có bằng chứng riêng để khẳng định parser không ghi đè file gốc. Cần kiểm tra bằng cách so sánh hash trước và sau khi chạy parser.
 
 ## 5. Giới hạn
