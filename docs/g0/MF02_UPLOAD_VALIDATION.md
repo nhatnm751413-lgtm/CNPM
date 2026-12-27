@@ -48,12 +48,29 @@ Bộ mẫu gồm 7 file tại `docs/g0/evidence/samples/` (chưa đưa vào repo
 Chưa có bằng chứng riêng để khẳng định parser không ghi đè file gốc. Cần kiểm tra bằng cách so sánh hash trước và sau khi chạy parser.
 
 ## 5. Giới hạn
-- PDF thử nghiệm chỉ có một trang, 44 ký tự. Chưa kiểm thử PDF nhiều trang, có ảnh, bảng, hoặc scan.
-- Chưa có parser DOCX.
-- Chưa xác định giới hạn dung lượng (không tìm thấy tham số trong DB, chưa đo bằng file lớn).
-- Chưa kiểm thử quyền truy cập attachment qua RPC và download.
 
-## 6. Chưa hoàn thành
-- DOC-AC-02 đầy đủ (chưa có text để lập danh sách ca kiểm thử).
-- Ý kiến Tuấn (cấu trúc phiên bản) và Chương (bảo mật attachment).
-- Quyết định commit thư mục `docs/g0/evidence/samples/` (file không hợp lệ có chủ đích).
+- PDF thử nghiệm chỉ có một trang, 44 ký tự. Chưa kiểm thử PDF nhiều trang, có ảnh, bảng hoặc scan.
+- Chưa có parser DOCX (python-docx chưa cài). DOCX nằm ngoài phạm vi G0.
+- Chưa xác định giới hạn dung lượng upload. Chưa đo bằng file lớn.
+- Bộ mẫu `samples/` chưa đưa vào repo. Hash chỉ kiểm chứng được trên máy đã tạo ra chúng.
+- Bảo mật truy cập tệp gốc (ATT-01 đến ATT-05 trong MF04/MF05 mục 5) không thuộc phạm vi kiểm thử của MF02. Xem mục 6 để biết trạng thái.
+
+## 6. Trạng thái các hạng mục bảo mật
+
+Nguồn: `odoo-documents/docs/g0/MF04_MF05_SECURITY_VALIDATION.md`. Trạng thái là tại thời điểm viết.
+
+| Mã | Yêu cầu | Trạng thái |
+|---|---|---|
+| ATT-01 | IDOR qua `/web/content/<id>`: `res_model`, `res_id`, `public=False`, kiểm tra quyền khi tải | Chốt nguyên tắc; cần test thực tế |
+| ATT-02 | Tách Preview và Download; `can_download` chặn route native | Cần test thực tế |
+| ATT-03 | Cấm `access_token` và `public=True` cho tài liệu nội bộ; upload lỗi không để orphan | Chốt nguyên tắc; chưa kiểm chứng trên lab |
+| ATT-04 | Controller download kiểm tra `document.access` và `document.state` theo thời gian thực | Cần test thực tế |
+| ATT-05 | Sanitize HTML/script khi render Markdown; `Content-Disposition: attachment`, `nosniff` | Chốt nguyên tắc; chưa có ca kiểm thử |
+| Vòng đời (MF04/05 mục 6.1) | active → archived / trashed; Permanent Purge theo Retention | Chưa triển khai |
+| Thu hồi quyền (mục 6.2) | state `revoked`, ghi `audit_log` | Chưa triển khai |
+| Chặn `unlink` trực tiếp (mục 4.1) | Không cấp quyền `unlink` qua ACL cho version, document, audit log | Chưa triển khai |
+| Override `write()` (mục 4.2, quy tắc 5) | Khóa `state`, `current_version_id`, `retention_hold`, `role` | Chưa triển khai |
+| Khóa dòng `SELECT ... FOR UPDATE` | Kỹ thuật | Chưa kiểm thử trên Odoo 19 |
+| `check()`, `_to_http_stream()`, tham số `raw` | Kỹ thuật | Chưa kiểm chứng trên Odoo 19 |
+
+Ghi chú: mục 6.2, 6.3 và mục 9 của tài liệu bảo mật chưa được đọc đầy đủ. Cần bổ sung sau khi đọc.
