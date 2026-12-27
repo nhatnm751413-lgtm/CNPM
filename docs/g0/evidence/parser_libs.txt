@@ -1,0 +1,6 @@
+﻿PYTHON: 3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]
+MISSING pypdf
+OK PyPDF2
+OK pdfminer
+MISSING docx
+MISSING markdown
