@@ -46,7 +46,6 @@ Bộ mẫu gồm 7 file tại `docs/g0/evidence/samples/` (chưa đưa vào repo
 `evidence/hash_after.txt` chỉ có 6 file, thiếu `valid.pdf`. Nguyên nhân chưa xác định; file này không dùng làm căn cứ.
 
 Chưa có bằng chứng riêng để khẳng định parser không ghi đè file gốc. Cần kiểm tra bằng cách so sánh hash trước và sau khi chạy parser.
-Chưa có bằng chứng riêng để khẳng định parser không ghi đè file gốc. Cần kiểm tra bằng cách so sánh hash trước và sau khi chạy parser.
 
 ## 5. Giới hạn
 - PDF thử nghiệm chỉ có một trang, 44 ký tự. Chưa kiểm thử PDF nhiều trang, có ảnh, bảng, hoặc scan.
