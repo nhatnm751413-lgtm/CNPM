@@ -38,7 +38,10 @@ Căn cứ: evidence/parser_libs.txt. Markdown và TXT đọc bằng Python thu�
 Căn cứ: evidence/parse_results.txt. Upload và parse là hai trạng thái riêng: file tải lên thành công vẫn có thể FAIL khi parse.
 
 ## 4. Bảo toàn tệp gốc
-Hash SHA-256 trên máy (evidence/hash_host.txt) và trong container (evidence/hash_container.txt) khớp nhau cho cả 7 file. Parser chỉ đọc, không ghi đè.
+
+Bộ mẫu gồm 7 file tại `docs/g0/evidence/samples/` (chưa đưa vào repo). SHA-256 được ghi tại `hash_before.txt` (7 file) và kiểm tra lại tại `hash_recheck.txt` (7 file, đường dẫn tương đối). `hash_after.txt` thiếu `valid.pdf`; nguyên nhân chưa xác định, file này không dùng làm căn cứ.
+
+Chưa có bằng chứng riêng để khẳng định parser không ghi đè file gốc. Cần kiểm tra bằng cách so sánh hash trước và sau khi chạy parser.
 
 ## 5. Giới hạn
 - PDF thử nghiệm chỉ có một trang, 44 ký tự. Chưa kiểm thử PDF nhiều trang, có ảnh, bảng, hoặc scan.
