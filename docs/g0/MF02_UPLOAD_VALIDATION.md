@@ -39,14 +39,11 @@ Căn cứ: evidence/parse_results.txt. Upload và parse là hai trạng thái ri
 
 ## 4. Bảo toàn tệp gốc
 
-Bộ mẫu gồm 7 file tại `docs/g0/evidence/samples/` (chưa đưa vào repo). SHA-256 được ghi tại ba nơi:
-- `evidence/hash_host.txt` và `evidence/hash_container.txt`: hai lần tính trên máy host và trong container. Hai file giống nhau cho cả 7 file.
-- `evidence/hash_recheck.txt`: kiểm tra lại với đường dẫn tương đối, khớp với hai file trên.
+Bộ mẫu gồm 7 file tại `docs/g0/evidence/samples/` (chưa đưa vào repo). SHA-256 được ghi tại `evidence/hash_before.txt` và `evidence/hash_recheck.txt` (7 file). `evidence/hash_after.txt` thiếu `valid.pdf`; nguyên nhân chưa xác định, file này không dùng làm căn cứ.
 
-`evidence/hash_after.txt` chỉ có 6 file, thiếu `valid.pdf`. Nguyên nhân chưa xác định; file này không dùng làm căn cứ.
+Bằng chứng parser không ghi đè file gốc: `evidence/hash_run_<thời điểm>.txt`, chạy trên Windows, Python 3.14.2, pdfminer.six 20260107, với bản sao của `parse_samples.py` trỏ tới thư mục mẫu (bản sao nằm ngoài repo, trong `%TEMP%`). BEFORE và AFTER có cùng 7 hash, DIFF rỗng, kết quả parse khớp bảng kỳ vọng. Bằng chứng này chỉ áp dụng cho lần chạy và bộ mẫu này.
 
-Chưa có bằng chứng riêng để khẳng định parser không ghi đè file gốc. Cần kiểm tra bằng cách so sánh hash trước và sau khi chạy parser.
-
+Bằng chứng gốc `evidence/parse_results.txt` được tạo trong container Docker.Bằng chứng gốc `parse_results.txt` được tạo trong container Docker.
 ## 5. Giới hạn
 
 - PDF thử nghiệm chỉ có một trang, 44 ký tự. Chưa kiểm thử PDF nhiều trang, có ảnh, bảng hoặc scan.
