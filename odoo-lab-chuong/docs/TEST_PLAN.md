@@ -1,28 +1,63 @@
-# Test Plan & Kết quả kiểm thử
+# Test Plan
 
-## 1. Kiểm thử thủ công (UAT)
-| ID | Thao tác | Kết quả kỳ vọng | Trạng thái |
-| :--- | :--- | :--- | :--- |
-| EQ-T01 | Cài `lab_equipment` trên DB sạch | App, 3 category mặc định hiển thị | Pass |
-| EQ-T02 | Tạo thiết bị `EQ-001`, qty=3, price=12,000,000 | `total_value` = 36,000,000 ₫ | Pass |
-| EQ-T03 | Sửa qty=2 | `total_value` = 24,000,000 ₫ | Pass |
-| EQ-T04 | Nhập qty=0 hoặc -1 | Bị chặn lưu (CHECK constraint) | Pass |
-| EQ-T05 | Nhập `unit_price` = -1 | Bị chặn lưu (CHECK constraint) | Pass |
-| EQ-T06 | Tạo 2 thiết bị trùng `code` | Lần thứ hai bị từ chối (UNIQUE) | Pass |
-| EQ-T07 | Chuyển Maintenance → lọc Maintenance | Thiết bị xuất hiện | Pass |
-| EQ-T08 | Archive thiết bị | Ẩn khỏi list mặc định, thấy trong Archived | Pass |
-| EQ-T09 | User internal thường thử Delete | Bị từ chối (`perm_unlink=0`) | Pass |
-| EQ-T10 | Portal truy cập model qua ORM | Bị `AccessError` | Pass |
-| EQ-T11 | Upgrade module sau khi đổi label/code | Dữ liệu cũ giữ nguyên | Pass |
-| EQ-T12 | Sửa tên category seed rồi upgrade | Tên được giữ (`noupdate="1"`) | Pass |
-| EQ-T13 | Tạo thiết bị mới để trống mã (`New`) | Tự sinh mã `EQ/00001` | Pass |
-| SO-T01 | Nhập `PRJ-2026-001` trên báo giá | Lưu và tải lại đúng giá trị | Pass |
-| SO-T02 | Duplicate báo giá có mã dự án | Bản sao không sao chép mã | Pass |
-| SO-T03 | Confirm báo giá | Workflow Sales chạy bình thường | Pass |
-| OPS-T01 | `docker compose down` rồi `up -d` (không `-v`) | DB và dữ liệu giữ nguyên | Pass |
-| OPS-T02 | Backup ZIP rồi Restore sang `odoo_restore_test` | Record và attachment khớp | Pass |
+## 1. Objectives
 
-## 2. Automated Test (`TransactionCase`)
-Chạy trên database riêng `odoo_test`:
-```bash
-docker compose run --rm web odoo -d odoo_test -i lab_equipment --test-enable --test-tags /lab_equipment --stop-after-init --no-http
+Verify ERP business workflows, custom module functionality,
+access control, data integrity and deployment reliability.
+
+## 2. Test Environment
+
+- Windows 11 with Docker Desktop and WSL2 (Ubuntu).
+- Odoo 19 Community.
+- PostgreSQL 15.
+- Main database: odoo_lab.
+- Automated test database: odoo_test.
+
+## 3. Test Strategy
+
+| Area | Test Method |
+|---|---|
+| Docker deployment | Installation and smoke testing |
+| Sales workflow (O2C) | Manual end-to-end testing |
+| Purchase workflow (P2P) | Manual end-to-end testing |
+| Manufacturing workflow (MRP) | Manual end-to-end testing |
+| Lab Equipment | Manual and automated testing |
+| Lab Sales Extension | Functional and regression testing |
+| Lab Maintenance | Manual and automated testing |
+| Access control | Role-based and negative testing |
+| Persistence | Docker Compose restart testing |
+| Backup and restore | Database and filestore recovery |
+
+## 4. Automated Test Cases
+
+| ID | Module | Test Method | Expected Result |
+|---|---|---|---|
+| AT-01 | `lab_equipment` | `test_auto_sequence` | Equipment code generated automatically (`EQ/xxxxx`) |
+| AT-02 | `lab_equipment` | `test_total_value` | Total value computed accurately |
+| AT-03 | `lab_equipment` | `test_state_buttons` | Equipment state buttons update status correctly |
+| AT-04 | `lab_equipment` | `test_internal_cannot_delete` | Internal user deletion denied (`AccessError`) |
+| AT-05 | `lab_equipment` | `test_portal_cannot_read` | Portal user read access denied (`AccessError`) |
+| AT-06 | `lab_maintenance` | `test_sequence_and_approve_flow` | Request code generated (`MNT/xxxxx`) and full approve flow succeeds |
+| AT-07 | `lab_maintenance` | `test_user_cannot_approve` | Normal user approval denied (`AccessError`) |
+| AT-08 | `lab_maintenance` | `test_reject_requires_reason` | Rejection reason validated and saved (`UserError` when empty) |
+
+## 5. Acceptance Criteria
+
+- Required applications and custom modules are installed.
+- Core business workflows (O2C, P2P, MRP) complete successfully.
+- Custom module automated tests pass (`0 failed, 0 error(s) of 8 tests`).
+- Unauthorized operations are rejected.
+- Data survives container recreation.
+- Backup can be restored with attachments.
+- Source code and documentation are version controlled.
+
+## 6. Test Evidence
+
+- docs/evidence/
+- docs/logs/test_run.log
+- docs/TEST_REPORT.md
+
+## 7. Exclusions
+
+Production load testing, full concurrency stress testing,
+penetration testing and multi-company testing.
