@@ -1,0 +1,68 @@
+ Container odoo-lab-db-1 Running 
+ Container odoo-lab-db-1 Waiting 
+ Container odoo-lab-db-1 Healthy 
+ Container odoo-lab-web-run-732a5930318b Creating 
+ Container odoo-lab-web-run-732a5930318b Created 
+2026-12-29 09:39:27,368 1 WARNING ? odoo.tools.config: missing --http-interface/http_interface, using 0.0.0.0 by default, will change to 127.0.0.1 in 20.0 
+2026-12-29 09:39:27,369 1 INFO ? odoo: Odoo version 19.0-20261215 
+2026-12-29 09:39:27,369 1 INFO ? odoo: Using configuration file at /etc/odoo/odoo.conf 
+2026-12-29 09:39:27,369 1 INFO ? odoo: addons paths: _NamespacePath(['/usr/lib/python3/dist-packages/odoo/addons', '/var/lib/odoo/addons/19.0', '/mnt/extra-addons', '/usr/lib/python3/dist-packages/addons']) 
+2026-12-29 09:39:27,369 1 INFO ? odoo: database: odoo@db:5432 
+2026-12-29 09:39:27,921 1 INFO ? odoo.service.server: HTTP service (werkzeug) running on 2f5ab8adbbab:8069 
+2026-12-29 09:39:27,956 1 INFO odoo_test odoo.tests.common: Importing test framework 
+2026-12-29 09:39:27,998 1 INFO odoo_test odoo.modules.loading: loading 1 modules... 
+2026-12-29 09:39:28,009 1 INFO odoo_test odoo.modules.loading: 1 modules loaded in 0.01s, 0 queries (+0 extra) 
+2026-12-29 09:39:28,055 1 INFO odoo_test odoo.modules.loading: updating modules list 
+2026-12-29 09:39:28,058 1 INFO odoo_test odoo.addons.base.models.ir_module: ALLOW access to module.update_list on [] to user __system__ #1 via n/a 
+2026-12-29 09:39:29,204 1 WARNING odoo_test odoo.modules.module: Missing `author` key in manifest for 'lab_equipment', defaulting to '' 
+2026-12-29 09:39:29,205 1 WARNING odoo_test odoo.modules.module: Missing `author` key in manifest for 'lab_equipment', defaulting to '' 
+2026-12-29 09:39:29,207 1 WARNING odoo_test odoo.modules.module: Missing `author` key in manifest for 'lab_maintenance', defaulting to '' 
+2026-12-29 09:39:29,208 1 WARNING odoo_test odoo.modules.module: Missing `author` key in manifest for 'lab_maintenance', defaulting to '' 
+2026-12-29 09:39:29,210 1 WARNING odoo_test odoo.modules.module: Missing `author` key in manifest for 'lab_sale_extension', defaulting to '' 
+2026-12-29 09:39:29,210 1 WARNING odoo_test odoo.modules.module: Missing `author` key in manifest for 'lab_sale_extension', defaulting to '' 
+2026-12-29 09:39:30,106 1 INFO odoo_test odoo.addons.base.models.ir_module: ALLOW access to module.button_upgrade on ['Lab Equipment', 'Lab Maintenance Request'] to user __system__ #1 via n/a 
+2026-12-29 09:39:30,106 1 INFO odoo_test odoo.addons.base.models.ir_module: ALLOW access to module.update_list on ['Lab Equipment', 'Lab Maintenance Request'] to user __system__ #1 via n/a 
+2026-12-29 09:39:31,076 1 WARNING odoo_test odoo.modules.module: Missing `author` key in manifest for 'lab_equipment', defaulting to '' 
+2026-12-29 09:39:31,078 1 WARNING odoo_test odoo.modules.module: Missing `author` key in manifest for 'lab_maintenance', defaulting to '' 
+2026-12-29 09:39:31,080 1 WARNING odoo_test odoo.modules.module: Missing `author` key in manifest for 'lab_sale_extension', defaulting to '' 
+2026-12-29 09:39:31,506 1 INFO odoo_test odoo.addons.base.models.ir_module: ALLOW access to module.button_install on [] to user __system__ #1 via n/a 
+2026-12-29 09:39:31,545 1 INFO odoo_test odoo.modules.loading: loading 16 modules... 
+2026-12-29 09:39:31,545 1 INFO odoo_test odoo.modules.loading: Loading module lab_equipment (2/16) 
+2026-12-29 09:39:31,552 1 INFO odoo_test odoo.registry: module lab_equipment: creating or updating database tables 
+2026-12-29 09:39:31,614 1 INFO odoo_test odoo.modules.loading: loading lab_equipment/security/ir.model.access.csv 
+2026-12-29 09:39:31,627 1 INFO odoo_test odoo.modules.loading: loading lab_equipment/data/category_data.xml 
+2026-12-29 09:39:31,634 1 INFO odoo_test odoo.modules.loading: loading lab_equipment/data/sequence_data.xml 
+2026-12-29 09:39:31,639 1 INFO odoo_test odoo.modules.loading: loading lab_equipment/views/equipment_views.xml 
+2026-12-29 09:39:31,889 1 INFO odoo_test odoo.addons.lab_equipment.tests.test_equipment: Starting TestEquipment.test_auto_sequence ... 
+2026-12-29 09:39:31,932 1 INFO odoo_test odoo.addons.lab_equipment.tests.test_equipment: Starting TestEquipment.test_internal_cannot_delete ... 
+2026-12-29 09:39:31,949 1 INFO odoo_test odoo.addons.base.models.ir_model: Access Denied by ACLs for operation: unlink, uid: 9, model: lab.equipment 
+2026-12-29 09:39:31,956 1 INFO odoo_test odoo.addons.lab_equipment.tests.test_equipment: Starting TestEquipment.test_portal_cannot_read ... 
+2026-12-29 09:39:31,976 1 INFO odoo_test odoo.addons.base.models.ir_model: Access Denied by ACLs for operation: read, uid: 10, model: lab.equipment 
+2026-12-29 09:39:31,986 1 INFO odoo_test odoo.addons.lab_equipment.tests.test_equipment: Starting TestEquipment.test_state_buttons ... 
+2026-12-29 09:39:31,995 1 INFO odoo_test odoo.addons.lab_equipment.tests.test_equipment: Starting TestEquipment.test_total_value ... 
+2026-12-29 09:39:32,048 1 INFO odoo_test odoo.addons.base.models.ir_attachment: filestore gc 1 checked, 1 removed 
+2026-12-29 09:39:32,049 1 INFO odoo_test odoo.modules.loading: Module lab_equipment loaded in 0.50s (incl. 0.23s test), 159 queries (+160 test, +159 other) 
+2026-12-29 09:39:32,092 1 INFO odoo_test odoo.modules.loading: Loading module lab_maintenance (11/16) 
+2026-12-29 09:39:32,151 1 INFO odoo_test odoo.registry: module lab_maintenance: creating or updating database tables 
+2026-12-29 09:39:32,205 1 INFO odoo_test odoo.modules.loading: loading lab_maintenance/security/maintenance_security.xml 
+2026-12-29 09:39:32,213 1 INFO odoo_test odoo.modules.loading: loading lab_maintenance/security/ir.model.access.csv 
+2026-12-29 09:39:32,236 1 INFO odoo_test odoo.modules.loading: loading lab_maintenance/data/sequence_data.xml 
+2026-12-29 09:39:32,239 1 INFO odoo_test odoo.modules.loading: loading lab_maintenance/views/maintenance_views.xml 
+2026-12-29 09:39:32,395 1 INFO odoo_test odoo.addons.lab_maintenance.tests.test_maintenance: Starting TestLabMaintenance.test_reject_requires_reason ... 
+2026-12-29 09:39:32,466 1 INFO odoo_test odoo.addons.lab_maintenance.tests.test_maintenance: Starting TestLabMaintenance.test_sequence_and_approve_flow ... 
+2026-12-29 09:39:32,497 1 INFO odoo_test odoo.addons.lab_maintenance.tests.test_maintenance: Starting TestLabMaintenance.test_user_cannot_approve ... 
+2026-12-29 09:39:32,597 1 INFO odoo_test odoo.addons.base.models.ir_attachment: filestore gc 2 checked, 2 removed 
+2026-12-29 09:39:32,599 1 INFO odoo_test odoo.modules.loading: Module lab_maintenance loaded in 0.51s (incl. 0.26s test), 98 queries (+161 test, +98 other) 
+2026-12-29 09:39:32,867 1 INFO odoo_test odoo.modules.loading: 16 modules loaded in 1.32s, 257 queries (+578 extra) 
+2026-12-29 09:39:33,245 1 INFO odoo_test odoo.registry: verifying fields for every extended model 
+2026-12-29 09:39:33,723 1 INFO odoo_test odoo.modules.loading: Modules loaded. 
+2026-12-29 09:39:33,729 1 INFO odoo_test odoo.registry: Registry changed, signaling through the database 
+2026-12-29 09:39:33,731 1 INFO odoo_test odoo.registry: Registry loaded in 5.809s 
+2026-12-29 09:39:33,732 1 INFO odoo_test odoo.service.server: Starting post tests 
+2026-12-29 09:39:33,733 1 INFO odoo_test odoo.service.server: 0 post-tests in 0.00s, 0 queries 
+2026-12-29 09:39:33,733 1 INFO odoo_test odoo.tests.stats: lab_equipment: 7 tests 0.23s 160 queries 
+2026-12-29 09:39:33,733 1 INFO odoo_test odoo.tests.stats: lab_maintenance: 5 tests 0.26s 161 queries 
+2026-12-29 09:39:33,733 1 INFO odoo_test odoo.tests.result: 0 failed, 0 error(s) of 8 tests when loading database 'odoo_test' 
+2026-12-29 09:39:33,733 1 INFO odoo_test odoo.service.server: Initiating shutdown 
+2026-12-29 09:39:33,733 1 INFO odoo_test odoo.service.server: Hit CTRL-C again or send a second signal to force the shutdown. 
+2026-12-29 09:39:33,938 1 INFO odoo_test odoo.sql_db: ConnectionPool(read/write;used=0/count=0/max=64): Closed 2 connections  
