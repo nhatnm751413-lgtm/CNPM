@@ -1,4 +1,4 @@
-<mxfile host="app.diagrams.net" modified="2027-01-02T22:55:00.000Z" agent="5.0" version="24.0.0" type="device">
+<mxfile host="app.diagrams.net" modified="2027-01-02T23:35:00.000Z" agent="5.0" version="24.0.0" type="device">
   <diagram id="erd-security-metadata" name="ERD Security &amp; Metadata">
     <mxGraphModel dx="1820" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1820" pageHeight="1240" background="#FFFFFF" math="0" shadow="0">
       <root>
@@ -246,7 +246,7 @@
 
         <!-- COLUMN 4: erp.document.ai.proposal -->
         <mxCell id="ai_prop" value="erp.document.ai.proposal" style="shape=table;startSize=28;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;resizeLast=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
-          <mxGeometry x="1360" y="170" width="270" height="196" as="geometry" />
+          <mxGeometry x="1360" y="130" width="270" height="196" as="geometry" />
         </mxCell>
         <mxCell id="ap_r1" value="" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;bottom=1;" vertex="1" parent="ai_prop"><mxGeometry y="28" width="270" height="28" as="geometry" /></mxCell>
         <mxCell id="ap_r1_k" value="PK" style="shape=partialRectangle;fillColor=none;align=center;fontStyle=1;" vertex="1" parent="ap_r1"><mxGeometry width="40" height="28" as="geometry" /></mxCell>
@@ -269,7 +269,7 @@
 
         <!-- COLUMN 4: erp.document.version -->
         <mxCell id="version" value="erp.document.version" style="shape=table;startSize=28;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;resizeLast=1;fillColor=#f5f5f5;strokeColor=#333333;" vertex="1" parent="1">
-          <mxGeometry x="1360" y="440" width="270" height="196" as="geometry" />
+          <mxGeometry x="1360" y="380" width="270" height="196" as="geometry" />
         </mxCell>
         <mxCell id="v_r1" value="" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;bottom=1;" vertex="1" parent="version"><mxGeometry y="28" width="270" height="28" as="geometry" /></mxCell>
         <mxCell id="v_r1_k" value="PK" style="shape=partialRectangle;fillColor=none;align=center;fontStyle=1;" vertex="1" parent="v_r1"><mxGeometry width="40" height="28" as="geometry" /></mxCell>
@@ -290,9 +290,38 @@
         <mxCell id="v_r6_k" value="" style="shape=partialRectangle;fillColor=none;" vertex="1" parent="v_r6"><mxGeometry width="40" height="28" as="geometry" /></mxCell>
         <mxCell id="v_r6_v" value="parse_state (selection)" style="shape=partialRectangle;fillColor=none;align=left;spacingLeft=6;" vertex="1" parent="v_r6"><mxGeometry x="40" width="230" height="28" as="geometry" /></mxCell>
 
+        <!-- COLUMN 4: ir.attachment (native Odoo) -->
+        <mxCell id="attachment" value="ir.attachment (Odoo Native)" style="shape=table;startSize=28;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;resizeLast=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="615" width="270" height="252" as="geometry" />
+        </mxCell>
+        <mxCell id="at_r1" value="" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;bottom=1;" vertex="1" parent="attachment"><mxGeometry y="28" width="270" height="28" as="geometry" /></mxCell>
+        <mxCell id="at_r1_k" value="PK" style="shape=partialRectangle;fillColor=none;align=center;fontStyle=1;" vertex="1" parent="at_r1"><mxGeometry width="40" height="28" as="geometry" /></mxCell>
+        <mxCell id="at_r1_v" value="id (int)" style="shape=partialRectangle;fillColor=none;align=left;spacingLeft=6;" vertex="1" parent="at_r1"><mxGeometry x="40" width="230" height="28" as="geometry" /></mxCell>
+        <mxCell id="at_r2" value="" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;" vertex="1" parent="attachment"><mxGeometry y="56" width="270" height="28" as="geometry" /></mxCell>
+        <mxCell id="at_r2_k" value="" style="shape=partialRectangle;fillColor=none;" vertex="1" parent="at_r2"><mxGeometry width="40" height="28" as="geometry" /></mxCell>
+        <mxCell id="at_r2_v" value="name (varchar)" style="shape=partialRectangle;fillColor=none;align=left;spacingLeft=6;" vertex="1" parent="at_r2"><mxGeometry x="40" width="230" height="28" as="geometry" /></mxCell>
+        <mxCell id="at_r3" value="" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;" vertex="1" parent="attachment"><mxGeometry y="84" width="270" height="28" as="geometry" /></mxCell>
+        <mxCell id="at_r3_k" value="" style="shape=partialRectangle;fillColor=none;" vertex="1" parent="at_r3"><mxGeometry width="40" height="28" as="geometry" /></mxCell>
+        <mxCell id="at_r3_v" value="store_fname (varchar)" style="shape=partialRectangle;fillColor=none;align=left;spacingLeft=6;" vertex="1" parent="at_r3"><mxGeometry x="40" width="230" height="28" as="geometry" /></mxCell>
+        <mxCell id="at_r4" value="" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;" vertex="1" parent="attachment"><mxGeometry y="112" width="270" height="28" as="geometry" /></mxCell>
+        <mxCell id="at_r4_k" value="" style="shape=partialRectangle;fillColor=none;" vertex="1" parent="at_r4"><mxGeometry width="40" height="28" as="geometry" /></mxCell>
+        <mxCell id="at_r4_v" value="mimetype (varchar)" style="shape=partialRectangle;fillColor=none;align=left;spacingLeft=6;" vertex="1" parent="at_r4"><mxGeometry x="40" width="230" height="28" as="geometry" /></mxCell>
+        <mxCell id="at_r5" value="" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;" vertex="1" parent="attachment"><mxGeometry y="140" width="270" height="28" as="geometry" /></mxCell>
+        <mxCell id="at_r5_k" value="" style="shape=partialRectangle;fillColor=none;" vertex="1" parent="at_r5"><mxGeometry width="40" height="28" as="geometry" /></mxCell>
+        <mxCell id="at_r5_v" value="checksum (varchar)" style="shape=partialRectangle;fillColor=none;align=left;spacingLeft=6;" vertex="1" parent="at_r5"><mxGeometry x="40" width="230" height="28" as="geometry" /></mxCell>
+        <mxCell id="at_r6" value="" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;" vertex="1" parent="attachment"><mxGeometry y="168" width="270" height="28" as="geometry" /></mxCell>
+        <mxCell id="at_r6_k" value="" style="shape=partialRectangle;fillColor=none;" vertex="1" parent="at_r6"><mxGeometry width="40" height="28" as="geometry" /></mxCell>
+        <mxCell id="at_r6_v" value="res_model (varchar)" style="shape=partialRectangle;fillColor=none;align=left;spacingLeft=6;" vertex="1" parent="at_r6"><mxGeometry x="40" width="230" height="28" as="geometry" /></mxCell>
+        <mxCell id="at_r7" value="" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;" vertex="1" parent="attachment"><mxGeometry y="196" width="270" height="28" as="geometry" /></mxCell>
+        <mxCell id="at_r7_k" value="" style="shape=partialRectangle;fillColor=none;" vertex="1" parent="at_r7"><mxGeometry width="40" height="28" as="geometry" /></mxCell>
+        <mxCell id="at_r7_v" value="res_id (int)" style="shape=partialRectangle;fillColor=none;align=left;spacingLeft=6;" vertex="1" parent="at_r7"><mxGeometry x="40" width="230" height="28" as="geometry" /></mxCell>
+        <mxCell id="at_r8" value="" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;" vertex="1" parent="attachment"><mxGeometry y="224" width="270" height="28" as="geometry" /></mxCell>
+        <mxCell id="at_r8_k" value="" style="shape=partialRectangle;fillColor=none;" vertex="1" parent="at_r8"><mxGeometry width="40" height="28" as="geometry" /></mxCell>
+        <mxCell id="at_r8_v" value="public (bool = False)" style="shape=partialRectangle;fillColor=none;align=left;spacingLeft=6;" vertex="1" parent="at_r8"><mxGeometry x="40" width="230" height="28" as="geometry" /></mxCell>
+
         <!-- COLUMN 4: erp.document.metadata.schema -->
         <mxCell id="schema" value="erp.document.metadata.schema" style="shape=table;startSize=28;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;resizeLast=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
-          <mxGeometry x="1360" y="860" width="270" height="224" as="geometry" />
+          <mxGeometry x="1360" y="920" width="270" height="224" as="geometry" />
         </mxCell>
         <mxCell id="s_r1" value="" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;bottom=1;" vertex="1" parent="schema"><mxGeometry y="28" width="270" height="28" as="geometry" /></mxCell>
         <mxCell id="s_r1_k" value="PK" style="shape=partialRectangle;fillColor=none;align=center;fontStyle=1;" vertex="1" parent="s_r1"><mxGeometry width="40" height="28" as="geometry" /></mxCell>
@@ -316,12 +345,10 @@
         <mxCell id="s_r7_k" value="" style="shape=partialRectangle;fillColor=none;" vertex="1" parent="s_r7"><mxGeometry width="40" height="28" as="geometry" /></mxCell>
         <mxCell id="s_r7_v" value="active (bool)" style="shape=partialRectangle;fillColor=none;align=left;spacingLeft=6;" vertex="1" parent="s_r7"><mxGeometry x="40" width="230" height="28" as="geometry" /></mxCell>
 
-        <!-- RELATIONSHIPS (DEDICATED NON-OVERLAPPING CHANNELS) -->
-        <!-- res.company -> res.users -->
+        <!-- RELATIONSHIPS -->
         <mxCell id="rel_c_u" value="phạm vi công ty" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToMany;strokeColor=#333333;exitX=0.5;exitY=1;entryX=0.5;entryY=0;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="company" target="users">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <!-- res.company -> erp.document.folder (top corridor y=135) -->
         <mxCell id="rel_c_f" value="company_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToMany;strokeColor=#666666;dashed=1;exitX=0.5;exitY=0;entryX=0.5;entryY=0;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="company" target="folder">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
@@ -330,7 +357,6 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <!-- res.company -> erp.document (corridor y=160, gutter x=790) -->
         <mxCell id="rel_c_d" value="company_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToMany;strokeColor=#666666;dashed=1;jumpStyle=arc;jumpSize=6;exitX=1;exitY=0.18;entryX=0;entryY=0.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="company" target="doc">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
@@ -341,7 +367,6 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <!-- res.company -> erp.document.audit.log (left margin x=25) -->
         <mxCell id="rel_c_au" value="company_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToMany;strokeColor=#666666;dashed=1;exitX=0;exitY=0.5;entryX=0;entryY=0.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="company" target="audit">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
@@ -350,7 +375,6 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <!-- erp.document.folder self-reference -->
         <mxCell id="rel_f_self" value="parent_id – cấu trúc thư mục cha/con" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToMany;strokeColor=#000000;exitX=1;exitY=0.2;entryX=1;entryY=0.7;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="folder" target="folder">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
@@ -359,15 +383,12 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <!-- res.users -> erp.document.access -->
         <mxCell id="rel_u_a" value="nhận / cấp quyền" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToMany;strokeColor=#333333;exitX=1;exitY=0.25;entryX=0;entryY=0.58;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="users" target="access">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <!-- erp.document.folder -> erp.document.access -->
         <mxCell id="rel_f_a" value="grant thư mục" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToMany;strokeColor=#333333;exitX=0;exitY=0.5;entryX=1;entryY=0.17;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="folder" target="access">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <!-- erp.document -> erp.document.access (gutter x=750) -->
         <mxCell id="rel_d_a" value="grant tài liệu" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToMany;strokeColor=#333333;exitX=0;exitY=0.12;entryX=1;entryY=0.75;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="doc" target="access">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
@@ -376,59 +397,52 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <!-- erp.document.folder -> erp.document -->
         <mxCell id="rel_f_d" value="chứa" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToMany;strokeColor=#333333;exitX=0.5;exitY=1;entryX=0.48;entryY=0;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="folder" target="doc">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <!-- erp.document -> erp.document.version -->
         <mxCell id="rel_d_v" value="1 doc - N version" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToMany;strokeColor=#333333;exitX=1;exitY=0.29;entryX=0;entryY=0.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="doc" target="version">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <!-- erp.document -> erp.document.ai.proposal (gutter x=1260) -->
+        <!-- ir.attachment -> erp.document.version -->
+        <mxCell id="rel_at_v" value="attachment_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToMany;strokeColor=#333333;exitX=0.5;exitY=0;entryX=0.5;entryY=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="attachment" target="version">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
         <mxCell id="rel_d_ap" value="đề xuất AI" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToMany;strokeColor=#9673a6;exitX=1;exitY=0.1;entryX=0;entryY=0.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="doc" target="ai_prop">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="1260" y="474" />
-              <mxPoint x="1260" y="268" />
+              <mxPoint x="1260" y="228" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <!-- erp.document.version -> erp.document.ai.proposal -->
         <mxCell id="rel_v_ap" value="input version" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToMany;strokeColor=#9673a6;exitX=0.5;exitY=0;entryX=0.5;entryY=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="version" target="ai_prop">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <!-- erp.document.ai.proposal -> erp.document.metadata (outer right margin x=1715) -->
         <mxCell id="rel_ap_m" value="proposal_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToMany;strokeColor=#9673a6;exitX=1;exitY=0.5;entryX=1;entryY=0.88;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ai_prop" target="meta">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="1715" y="268" />
+              <mxPoint x="1715" y="228" />
               <mxPoint x="1715" y="1131" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <!-- res.users -> erp.document.audit.log -->
         <mxCell id="rel_u_au" value="thực hiện" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToMany;strokeColor=#333333;exitX=0.5;exitY=1;entryX=0.46;entryY=0;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="users" target="audit">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <!-- erp.document -> erp.document.metadata -->
         <mxCell id="rel_d_m" value="gắn tài liệu" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToMany;strokeColor=#333333;exitX=0.5;exitY=1;entryX=0.5;entryY=0;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="doc" target="meta">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <!-- erp.document.version -> erp.document.metadata (gutter y=740, x=1240) -->
-        <mxCell id="rel_v_m" value="nguồn phiên bản" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToMany;strokeColor=#333333;exitX=0.5;exitY=1;entryX=1;entryY=0.16;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="version" target="meta">
+        <mxCell id="rel_v_m" value="nguồn phiên bản" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToMany;strokeColor=#333333;exitX=0;exitY=0.85;entryX=1;entryY=0.16;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="version" target="meta">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="1495" y="740" />
-              <mxPoint x="1240" y="740" />
+              <mxPoint x="1240" y="547" />
               <mxPoint x="1240" y="909" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <!-- erp.document.metadata.schema -> erp.document.metadata -->
         <mxCell id="rel_s_m" value="theo schema" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToMany;strokeColor=#333333;exitX=0;exitY=0.58;entryX=1;entryY=0.42;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="schema" target="meta">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <!-- res.users -> erp.document.metadata (gutter x=365, y=1020) -->
         <mxCell id="rel_u_m" value="xác nhận" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToMany;strokeColor=#333333;exitX=1;exitY=0.83;entryX=0;entryY=0.52;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="users" target="meta">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
