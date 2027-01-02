@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram name="Usecase UML" id="lP2nkndOQmJ2jDBXLMWD">
+    <mxGraphModel dx="910" dy="640" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="dTcADLYjNHupD2Ctr7m8-1" parent="1" style="html=1;whiteSpace=wrap;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;verticalAlign=top;movable=0;resizable=0;rotatable=0;deletable=0;editable=0;locked=1;connectable=0;" value="" vertex="1">
+          <mxGeometry height="400" width="320" x="320" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="R1FZ6ne0LwyzFswizDdG-1" parent="1" style="html=1;whiteSpace=wrap;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;movable=0;resizable=0;rotatable=0;deletable=0;editable=0;locked=1;connectable=0;" value="Odoo Documents" vertex="1">
+          <mxGeometry height="50" width="320" x="320" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="R1FZ6ne0LwyzFswizDdG-3" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;movable=0;resizable=0;rotatable=0;deletable=0;editable=0;locked=1;connectable=0;" value="View folder tree" vertex="1">
+          <mxGeometry height="70" width="110" x="480" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="R1FZ6ne0LwyzFswizDdG-4" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;movable=0;resizable=0;rotatable=0;deletable=0;editable=0;locked=1;connectable=0;" value="Create Folder" vertex="1">
+          <mxGeometry height="60" width="110" x="480" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="R1FZ6ne0LwyzFswizDdG-5" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;movable=0;resizable=0;rotatable=0;deletable=0;editable=0;locked=1;connectable=0;" value="Rename Folder" vertex="1">
+          <mxGeometry height="60" width="110" x="480" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="R1FZ6ne0LwyzFswizDdG-6" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;movable=0;resizable=0;rotatable=0;deletable=0;editable=0;locked=1;connectable=0;" value="Move folder" vertex="1">
+          <mxGeometry height="60" width="110" x="480" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="R1FZ6ne0LwyzFswizDdG-7" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;labelPerimeter=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;movable=0;resizable=0;rotatable=0;deletable=0;editable=0;locked=1;connectable=0;" value="Authorized&lt;div&gt;User&lt;/div&gt;" vertex="1">
+          <mxGeometry height="100" width="50" x="200" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="sxM0OY5_xVqnLBT1cNAc-7" edge="1" parent="1" source="R1FZ6ne0LwyzFswizDdG-7" style="endArrow=none;html=1;rounded=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=7;libavoidLanes=1;exitX=1;exitY=0.3333333333333333;exitDx=0;exitDy=0;exitPerimeter=0;movable=0;resizable=0;rotatable=0;deletable=0;editable=0;locked=1;connectable=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="R1FZ6ne0LwyzFswizDdG-3" value="">
+          <mxGeometry relative="1" x="-0.5429" as="geometry">
+            <mxPoint x="240" y="290" as="sourcePoint" />
+            <mxPoint x="480" y="180" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sxM0OY5_xVqnLBT1cNAc-11" edge="1" parent="1" source="R1FZ6ne0LwyzFswizDdG-7" style="endArrow=none;html=1;rounded=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=7;libavoidLanes=1;exitX=1;exitY=0.3333333333333333;exitDx=0;exitDy=0;exitPerimeter=0;movable=0;resizable=0;rotatable=0;deletable=0;editable=0;locked=1;connectable=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="R1FZ6ne0LwyzFswizDdG-4" value="">
+          <mxGeometry relative="1" x="-0.3512" as="geometry">
+            <mxPoint x="250" y="290" as="sourcePoint" />
+            <mxPoint x="480" y="260" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sxM0OY5_xVqnLBT1cNAc-12" edge="1" parent="1" source="R1FZ6ne0LwyzFswizDdG-7" style="endArrow=none;html=1;rounded=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=7;libavoidLanes=1;exitX=1;exitY=0.3333333333333333;exitDx=0;exitDy=0;exitPerimeter=0;movable=0;resizable=0;rotatable=0;deletable=0;editable=0;locked=1;connectable=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="R1FZ6ne0LwyzFswizDdG-5" value="">
+          <mxGeometry relative="1" x="0.5873" as="geometry">
+            <mxPoint x="350" y="330" as="sourcePoint" />
+            <mxPoint x="480" y="340" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sxM0OY5_xVqnLBT1cNAc-13" edge="1" parent="1" source="R1FZ6ne0LwyzFswizDdG-7" style="endArrow=none;html=1;rounded=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=7;libavoidLanes=1;exitX=1;exitY=0.3333333333333333;exitDx=0;exitDy=0;exitPerimeter=0;movable=0;resizable=0;rotatable=0;deletable=0;editable=0;locked=1;connectable=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="R1FZ6ne0LwyzFswizDdG-6" value="">
+          <mxGeometry relative="1" x="0.4802" as="geometry">
+            <mxPoint x="350" y="330" as="sourcePoint" />
+            <mxPoint x="480" y="420" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
